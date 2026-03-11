@@ -1,0 +1,97 @@
+/* style.css */
+:root { --color-bg: #fcfcfa; --color-ink: #262626; --color-gray: #e5e5e5; }
+html.dark { --color-bg: #262626; --color-ink: #d6d6d6; --color-gray: #404040; }
+
+body { background-color: var(--color-bg); color: var(--color-ink); cursor: none; transition: background-color 0.5s ease, color 0.5s ease; }
+.mask-container { overflow: hidden; position: relative; }
+
+.nav-hidden { transform: translateY(-100%); }
+.nav-visible { transform: translateY(0%); }
+.theme-hidden { transform: translateY(150px) scale(0.5); opacity: 0; pointer-events: none; }
+.theme-visible { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+
+.blend-text { color: #d6d6d6; transition: color 0.5s ease; }
+html.dark .blend-text { color: #ffffff; }
+.blend-bg { background-color: #d6d6d6; transition: background-color 0.5s ease; }
+html.dark .blend-bg { background-color: #ffffff; }
+
+#custom-cursor {
+    position: fixed; top: 0; left: 0; width: 20px; height: 20px;
+    background-color: #d6d6d6; border-radius: 50%; pointer-events: none;
+    z-index: 9999; transform: translate(-50%, -50%); mix-blend-mode: difference;
+    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease, background-color 0.5s ease; opacity: 0;
+    display: flex; justify-content: center; align-items: center; overflow: hidden;
+}
+html.dark #custom-cursor { background-color: #ffffff; }
+body.hovering #custom-cursor { width: 50px; height: 50px; }
+body.hovering-massive #custom-cursor { width: 160px; height: 160px; }
+
+/* Kursor Tipe Difference Khusus untuk Halaman Projects */
+body.hovering-view #custom-cursor { 
+    width: 75px; height: 75px; 
+    background-color: #ffffff !important; 
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), height 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s ease;
+}
+#custom-cursor .cursor-text { 
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; 
+    font-weight: bold; font-size: 11px; letter-spacing: 0.15em; 
+    color: #000000 !important; 
+    opacity: 0; transition: opacity 0.4s ease; 
+}
+body.hovering-view #custom-cursor .cursor-text { opacity: 1; }
+
+.roll-link .roll-text { display: block; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.roll-link:hover .roll-text { transform: translateY(-100%); }
+
+.btn-fill {
+    position: absolute; top: 100%; left: 50%; width: 400px; height: 400px;
+    background-color: var(--color-ink); border-radius: 50%;
+    transform: translate(-50%, 0) scale(0);
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); z-index: 0; 
+}
+.btn-group:hover .btn-fill { transform: translate(-50%, -50%) scale(1); }
+.btn-text { position: relative; z-index: 10; color: var(--color-ink); transition: color 0.4s cubic-bezier(0.5, 0, 0, 1); }
+.btn-group:hover .btn-text { color: var(--color-bg); }
+.btn-group .btn-roll-text { display: block; transition: transform 0.4s cubic-bezier(0.5, 0, 0, 1); }
+.btn-group:hover .btn-roll-text { transform: translateY(-100%); }
+
+.will-change-transform, .anim-section-title, .anim-item-typo, .contact-title, .anim-contact-top, .anim-contact-bottom, .hero-title, .proj-title, .proj-desc p, .proj-link, .proj-img-wrap, .parallax-img { 
+    will-change: transform, letter-spacing, opacity, filter; 
+}
+.draw-line { transform-origin: left; transform: scaleX(0); transition: background-color 0.5s ease; }
+
+.project-preview-img {
+    position: fixed; top: 0; left: 0; width: 300px; height: 200px;
+    object-fit: cover; border-radius: 8px; pointer-events: none;
+    z-index: 9000; opacity: 0; visibility: hidden;
+}
+.project-preview-active { visibility: visible; }
+
+.project-combo-item { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; z-index: 1; }
+.project-focus-group:hover .project-combo-item:not(:hover) { opacity: 0.3 !important; }
+.project-combo-item:hover { transform: translateY(-8px); z-index: 20; }
+
+.progressive-line { transform-origin: left; transform: scaleX(0); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s ease; }
+.project-combo-item:hover .progressive-line { transform: scaleX(1); }
+.project-roll .roll-content { display: block; transition: transform 0.4s cubic-bezier(0.5, 0, 0, 1); }
+.project-combo-item:hover .project-roll .roll-content { transform: translateY(-100%); }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* OPTIMASI KHUSUS MOBILE (TOUCH DEVICES) */
+@media (hover: none) and (pointer: coarse) {
+    #custom-cursor { display: none !important; }
+    .project-preview-img { display: none !important; }
+    body { cursor: auto; }
+    a, button { cursor: pointer; }
+    
+    .project-roll .roll-content { transition: none !important; transform: none !important; }
+    .project-roll .roll-content h3:nth-child(2) { display: none !important; }
+    
+    .proj-img-wrap img { transition: none !important; transform: none !important; }
+    .proj-img-wrap:hover img { transform: none !important; }
+}

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Works | Ikrom Bahari</title>
+    
+    <link rel="icon" href="assets/profil.jpg" type="image/png">
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+    <script>
+        if (history.scrollRestoration) { history.scrollRestoration = 'manual'; }
+        window.scrollTo(0, 0);
+
+        const savedTheme = localStorage.getItem('theme');
+        const hour = new Date().getHours();
+        const isNightTime = hour >= 18 || hour < 6; 
+        window.currentActivePhase = isNightTime ? 'night' : 'day';
+        const savedPhase = localStorage.getItem('themePhase');
+
+        let isDark = isNightTime; 
+        if (savedPhase === window.currentActivePhase && savedTheme) { isDark = savedTheme === 'dark'; }
+        if (isDark) { document.documentElement.classList.add('dark'); } 
+        else { document.documentElement.classList.remove('dark'); }
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { bg: 'var(--color-bg)', ink: 'var(--color-ink)', grayLine: 'var(--color-gray)' },
+                    fontFamily: { serif: ['"DM Serif Display"', 'serif'], sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-ink selection:text-bg overflow-x-hidden bg-bg transition-colors duration-500">
+
+    <div id="custom-cursor">
+        <span class="cursor-text">VIEW</span>
+    </div>
+
+    <button id="theme-toggle" class="theme-hidden fixed bottom-6 right-6 md:bottom-8 md:left-12 md:right-auto w-12 h-12 md:w-14 md:h-14 rounded-full border-[2px] border-ink bg-bg text-ink flex items-center justify-center z-[100] cursor-none transition-all duration-500 group">
+        <div class="group-hover:rotate-[360deg] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] w-full h-full flex items-center justify-center">
+            <span id="theme-icon" class="inline-block text-xl md:text-2xl font-sans font-bold"></span>
+        </div>
+    </button>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full flex justify-between items-center px-4 py-6 md:px-12 md:py-8 z-50 bg-transparent nav-visible opacity-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] mix-blend-difference">
+        <a href="index.html" class="roll-link nav-item-home relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
+            <div class="roll-text relative">
+                <span class="block">home</span><span class="block absolute top-full left-0">home</span>
+            </div>
+            <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </a>
+        <a href="index.html#contact" class="roll-link nav-item-group relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
+            <div class="roll-text relative">
+                <span class="block">contact</span><span class="block absolute top-full left-0">contact</span>
+            </div>
+            <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </a>
+    </nav>
+
+    <main>
+
+        <section id="hero-wrapper" class="relative h-[70vh] md:h-[80vh] pt-24 w-full flex flex-col justify-end px-6 md:px-12 pb-16 md:pb-20 overflow-hidden transition-colors duration-500">
+            <div class="relative z-10 w-full mask-container pb-2 md:pb-4">
+                <h1 class="hero-title font-serif text-6xl sm:text-7xl md:text-[140px] leading-[0.85] text-ink text-left opacity-0 will-change-transform">
+                    selected<br>works.
+                </h1>
+            </div>
+            <div class="w-full flex justify-between items-end mt-6 md:mt-8">
+                <div class="mask-container">
+                    <p class="hero-desc font-sans font-bold text-sm sm:text-base md:text-2xl text-ink/70 translate-y-full opacity-0 will-change-transform max-w-[200px] md:max-w-none">A collection of systems, apps, and ideas.</p>
+                </div>
+                <div class="mask-container">
+                    <p class="hero-desc font-sans font-bold text-sm sm:text-base md:text-2xl text-ink translate-y-full opacity-0 will-change-transform">2024 — 2026</p>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-6 right-6 md:left-12 md:right-12 h-[3px] md:h-[5px] bg-ink draw-line" id="hero-line"></div>
+        </section>
+
+        <section id="sistem-absensi" class="project-showcase relative flex flex-col md:flex-row w-full bg-bg transition-colors duration-500">
+            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-10 bg-bg transition-colors duration-500">
+                <div class="mask-container mb-4">
+                    <h2 class="proj-title font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.1] text-ink opacity-0 will-change-transform">Face Recognition &<br>Intoxication Detection System</h2>
+                </div>
+                <ul class="proj-tags flex flex-wrap gap-2 mb-6 md:mb-8">
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">DeepFace</li>
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">MobileNetV2</li>
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">IoT (ESP32)</li>
+                </ul>
+                <div class="proj-desc">
+                    <p class="font-sans text-base md:text-lg leading-relaxed text-ink/80 text-left md:text-justify opacity-0 will-change-transform mb-6">
+                        Sistem IoT cerdas berbasis Haar Cascade dan framework DeepFace untuk memantau kehadiran siswa secara otomatis melalui pengenalan wajah. Sistem ini juga mengintegrasikan model MobileNetV2 untuk mendeteksi indikasi mabuk pada siswa secara real-time sebagai langkah pengawasan proaktif.
+                    </p>
+                    <div class="mask-container mt-4 md:mt-6">
+                        <a href="https://github.com/krompium/website-sistem-absensi-face-recognition" target="_blank" class="proj-link roll-link relative group overflow-hidden inline-block font-sans font-bold text-lg md:text-xl text-ink cursor-none opacity-0 will-change-transform">
+                            <div class="roll-text relative">
+                                <span class="block pb-1 md:pb-2">view repository ↗</span>
+                                <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-2">view repository ↗</span>
+                            </div>
+                            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine">
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/sistem-absensi/alat2.jpg" alt="Hardware Setup" class="w-full h-full object-contain aspect-[4/3] rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/sistem-absensi/dashboard.jpg" alt="Dashboard Web" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/sistem-absensi/absensi.jpg" alt="Halaman Absensi" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/sistem-absensi/siswa.jpg" alt="Halaman Data Siswa" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/sistem-absensi/kelas.jpg" alt="Halaman Data Kelas" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/sistem-absensi/deteksi.jpg" alt="Hasil Deteksi YOLO" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-6 right-6 md:left-12 md:right-12 h-[2px] bg-grayLine draw-line section-line"></div>
+        </section>
+
+        <section id="kalkulator-warisan" class="project-showcase relative flex flex-col md:flex-row w-full bg-bg transition-colors duration-500">
+            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-10 bg-bg transition-colors duration-500">
+                <div class="mask-container mb-4">
+                    <h2 class="proj-title font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-ink opacity-0 will-change-transform">Islamic Inheritance<br>(Faraid) Calculator</h2>
+                </div>
+                <ul class="proj-tags flex flex-wrap gap-2 mb-6 md:mb-8">
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">Flutter</li>
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">Algorithm</li>
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">UI/UX</li>
+                </ul>
+                <div class="proj-desc">
+                    <p class="font-sans text-base md:text-lg leading-relaxed text-ink/80 text-left md:text-justify opacity-0 will-change-transform mb-6">
+                        Aplikasi mobile yang dibangun menggunakan framework Flutter untuk memecahkan kompleksitas perhitungan warisan Islam (Faraid). Sistem ini memberikan antarmuka yang bersih dan user-friendly untuk memproses struktur silsilah keluarga secara akurat sesuai dengan pedoman algoritma syariat agama.
+                    </p>
+                    <div class="mask-container mt-4 md:mt-6">
+                        <a href="https://github.com/nasyihulwan/aplikasi-waris" class="proj-link roll-link relative group overflow-hidden inline-block font-sans font-bold text-lg md:text-xl text-ink cursor-none opacity-0 will-change-transform">
+                            <div class="roll-text relative">
+                                <span class="block pb-1 md:pb-2">view repository ↗</span>
+                                <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-2">view repository ↗</span>
+                            </div>
+                            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-16 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine">
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 cursor-none flex flex-col md:flex-row gap-6 md:gap-8 p-6 md:p-12 justify-center items-center group">
+                    <img src="assets/kalkulator-warisan/Dashboard.png" alt="Dashboard App" class="w-2/3 md:w-1/2 object-contain drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none rounded-lg md:rounded-xl hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)]">
+                    <img src="assets/kalkulator-warisan/Menu ahli waris.png" alt="Menu Ahli Waris" class="w-2/3 md:w-1/2 object-contain drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none rounded-lg md:rounded-xl hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)]">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 cursor-none flex flex-col md:flex-row gap-6 md:gap-8 p-6 md:p-12 justify-center items-center group">
+                    <img src="assets/kalkulator-warisan/Menu aset.png" alt="Menu Aset" class="w-2/3 md:w-1/2 object-contain drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none rounded-lg md:rounded-xl hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)]">
+                    <img src="assets/kalkulator-warisan/Menu perhitungan 2.png" alt="Hasil Perhitungan Faraid" class="w-2/3 md:w-1/2 object-contain drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none rounded-lg md:rounded-xl hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)]">
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-6 right-6 md:left-12 md:right-12 h-[2px] bg-grayLine draw-line section-line"></div>
+        </section>
+
+        <section id="smart-waste" class="project-showcase relative flex flex-col md:flex-row w-full bg-bg transition-colors duration-500">
+            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-10 bg-bg transition-colors duration-500">
+                <div class="mask-container mb-4">
+                    <h2 class="proj-title font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-ink opacity-0 will-change-transform">YOLOv8 & ESP32<br>Waste Sorting System</h2>
+                </div>
+                <ul class="proj-tags flex flex-wrap gap-2 mb-6 md:mb-8">
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">YOLOv8</li>
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">ESP32</li>
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">Hardware</li>
+                </ul>
+                <div class="proj-desc">
+                    <p class="font-sans text-base md:text-lg leading-relaxed text-ink/80 text-left md:text-justify opacity-0 will-change-transform mb-6">
+                        Integrasi mendalam antara Artificial Intelligence dan Mikrokontroler ESP32. Sistem ini menggunakan algoritma YOLOv8 untuk mengenali jenis sampah (organik, anorganik, dan B3) secara real-time dan memilahnya secara fisik ke dalam wadah yang tepat melalui aktuator perangkat keras.
+                    </p>
+                    <div class="mask-container mt-4 md:mt-6">
+                        <a href="https://drive.google.com/drive/folders/1xzXnpS6c7mpooOxgiA0G2kTb51j2RRS6?usp=sharing" target="_blank" class="proj-link roll-link relative group overflow-hidden inline-block font-sans font-bold text-lg md:text-xl text-ink cursor-none opacity-0 will-change-transform">
+                            <div class="roll-text relative">
+                                <span class="block pb-1 md:pb-2">view documentation ↗</span>
+                                <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-2">view documentation ↗</span>
+                            </div>
+                            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine">
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/pemilah-sampah/alat.jpg" alt="Hardware Setup" class="w-full h-full object-contain aspect-[4/3] rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/pemilah-sampah/cara kerja.jpg" alt="AI Model Training" class="w-full h-full object-contain aspect-[4/3] rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-6 right-6 md:left-12 md:right-12 h-[2px] bg-grayLine draw-line section-line"></div>
+        </section>
+
+        <section id="self-photobooth" class="project-showcase relative flex flex-col md:flex-row w-full bg-bg transition-colors duration-500">
+            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-10 bg-bg transition-colors duration-500">
+                <div class="mask-container mb-4">
+                    <h2 class="proj-title font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-ink opacity-0 will-change-transform">Interactive<br>Self-Photobooth</h2>
+                </div>
+                <ul class="proj-tags flex flex-wrap gap-2 mb-6 md:mb-8">
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">Laravel</li>
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">Tailwind CSS</li>
+                    <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">UI/UX</li>
+                </ul>
+                <div class="proj-desc">
+                    <p class="font-sans text-base md:text-lg leading-relaxed text-ink/80 text-left md:text-justify opacity-0 will-change-transform mb-6">
+                        Platform web interaktif yang dikembangkan menggunakan Laravel dan Tailwind CSS untuk layanan bisnis Self-Photobooth. Sistem ini berfokus pada pengalaman pengguna yang lancar, pengambilan foto real-time, integrasi template kustom, dan tata letak galeri yang sangat responsif.
+                    </p>
+                    <div class="mask-container mt-4 md:mt-6">
+                        <a href="https://drive.google.com/drive/folders/1T6p3gALqLT2hZOvoPfqDpBT3kpLc8tpd?usp=drive_link" target="_blank" class="proj-link roll-link relative group overflow-hidden inline-block font-sans font-bold text-lg md:text-xl text-ink cursor-none opacity-0 will-change-transform">
+                            <div class="roll-text relative">
+                                <span class="block pb-1 md:pb-2">visit documentation ↗</span>
+                                <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-2">visit documentation ↗</span>
+                            </div>
+                            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine">
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/self-photobooth/signin.jpg" alt="Sign In Interface" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/self-photobooth/layout.jpg" alt="Photobooth Layout" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/self-photobooth/edit.jpg" alt="Edit Features" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+                <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
+                    <img src="assets/self-photobooth/gallery.jpg" alt="Gallery Interface" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact" class="bg-bg w-full relative z-20 px-6 md:px-12 border-t-[3px] md:border-t-[5px] border-ink transition-colors duration-500 mt-16 md:mt-24">
+            <div class="w-full py-20 md:py-32 flex flex-col items-start"> 
+                <div class="mask-container mb-12 md:mb-24 pb-4">
+                    <h2 class="contact-title font-serif text-5xl sm:text-6xl md:text-[130px] leading-none text-left text-ink opacity-0 will-change-transform">contact</h2> 
+                </div>
+                <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-32">
+                    <div class="flex flex-col items-start text-left"> 
+                        <div class="mask-container mb-2">
+                            <span class="anim-contact-top inline-block font-sans font-bold text-sm md:text-base text-ink/60 opacity-0 will-change-transform">email</span>
+                        </div>
+                        <div class="mask-container">
+                            <a href="mailto:ikrombahari445@gmail.com" class="anim-contact-top roll-link relative group overflow-hidden inline-block font-serif text-[6.5vw] md:text-5xl cursor-none opacity-0 will-change-transform"> 
+                                <div class="roll-text relative">
+                                    <span class="block pb-2 md:pb-3 text-ink">ikrombahari445@gmail.com</span>
+                                    <span class="block absolute top-full left-0 w-full text-left pb-2 md:pb-3 text-ink">ikrombahari445@gmail.com</span> 
+                                </div>
+                                <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-start text-left"> 
+                        <div class="mask-container mb-2">
+                            <span class="anim-contact-top inline-block font-sans font-bold text-sm md:text-base text-ink/60 opacity-0 will-change-transform">social</span>
+                        </div>
+                        <div class="flex flex-col gap-2 md:gap-3 items-start"> 
+                            <div class="mask-container">
+                                <a href="https://github.com/krompium" target="_blank" class="anim-contact-top roll-link relative group overflow-hidden inline-block font-serif text-3xl md:text-5xl cursor-none opacity-0 will-change-transform">    
+                                    <div class="roll-text relative">
+                                        <span class="block pb-1 md:pb-3 text-ink">github</span>
+                                        <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-3 text-ink">github</span> 
+                                    </div>
+                                    <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                                </a>
+                            </div>
+                            <div class="mask-container">
+                                <a href="https://instagram.com/ikkromm" target="_blank" class="anim-contact-top roll-link relative group overflow-hidden inline-block font-serif text-3xl md:text-5xl cursor-none opacity-0 will-change-transform">
+                                    <div class="roll-text relative">
+                                        <span class="block pb-1 md:pb-3 text-ink">instagram</span>
+                                        <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-3 text-ink">instagram</span> 
+                                    </div>
+                                    <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                                </a>
+                            </div>
+                            <div class="mask-container">
+                                <a href="https://linkedin.com/in/ikrom-bahari" target="_blank" class="anim-contact-top roll-link relative group overflow-hidden inline-block font-serif text-3xl md:text-5xl cursor-none opacity-0 will-change-transform">
+                                    <div class="roll-text relative">
+                                        <span class="block pb-1 md:pb-3 text-ink">linkedin</span>
+                                        <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-3 text-ink">linkedin</span> 
+                                    </div>
+                                    <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full py-12 md:py-12 flex justify-center items-center gap-4 md:gap-12 flex-wrap border-t-[3px] md:border-t-[5px] border-b-[3px] md:border-b-[5px] border-ink transition-colors duration-500 mt-12 md:mt-20">
+                <div class="mask-container">
+                    <a href="index.html#home" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
+                        <div class="roll-text relative">
+                            <span class="block pb-1 md:pb-2 text-ink">home</span>
+                            <span class="block absolute top-full left-0 w-full text-center pb-1 md:pb-2 text-ink">home</span>
+                        </div>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </a>
+                </div>
+                <div class="mask-container">
+                    <a href="index.html#about" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
+                        <div class="roll-text relative">
+                            <span class="block pb-1 md:pb-2 text-ink">about</span>
+                            <span class="block absolute top-full left-0 w-full text-center pb-1 md:pb-2 text-ink">about</span>
+                        </div>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full py-6 md:py-8 flex flex-row justify-between items-center gap-4">
+                <div class="mask-container pb-2">
+                    <div class="anim-contact-bottom font-sans font-bold text-sm md:text-[23px] text-ink opacity-0 will-change-transform">&copy; 2026</div>
+                </div>
+                <div class="mask-container pb-2">
+                    <div class="anim-contact-bottom font-sans font-bold text-sm md:text-[23px] text-ink opacity-0 will-change-transform">bandung</div>
+                </div>
+                <div class="mask-container pb-2">
+                    <div id="clock-container" class="anim-contact-bottom flex items-center font-sans font-bold text-sm md:text-[23px] text-ink opacity-0 will-change-transform"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
+
+            tl.fromTo(".hero-title", 
+                { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 },
+                { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.8, ease: "expo.out" }
+            )
+            .fromTo("#hero-line", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.2, ease: "expo.out" }, "-=1.0")
+            .set("#navbar", { opacity: 1 }, "-=1.0") 
+            .fromTo(".nav-item-home", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1, ease: "expo.out" }, "-=1.0")
+            .fromTo(".nav-item-group", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1, stagger: 0, ease: "expo.out" }, "-=0.8")
+            .fromTo(".hero-desc", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1.2, stagger: 0.2, ease: "expo.out" }, "-=1.2")
+            .add(() => {
+                const themeToggle = document.getElementById('theme-toggle');
+                if(themeToggle) { themeToggle.classList.remove('theme-hidden'); themeToggle.classList.add('theme-visible'); }
+            }, "-=0.5");
+
+            document.querySelectorAll('.project-showcase').forEach((section) => {
+                const title = section.querySelector('.proj-title');
+                if(title) {
+                    gsap.fromTo(title, 
+                        { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 },
+                        { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.5, ease: "power4.out", scrollTrigger: { trigger: section, start: "top 75%", toggleActions: "play none none reverse" } }
+                    );
+                }
+
+                const tags = section.querySelectorAll('.proj-tags li');
+                if(tags.length) {
+                    gsap.fromTo(tags,
+                        { y: 20, opacity: 0, scale: 0.8 },
+                        { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.1, ease: "back.out(1.5)", scrollTrigger: { trigger: section, start: "top 70%", toggleActions: "play none none reverse" } }
+                    );
+                }
+
+                const desc = section.querySelector('.proj-desc p');
+                if(desc) {
+                    gsap.fromTo(desc,
+                        { y: 40, opacity: 0, filter: "blur(8px)" },
+                        { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.5, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 65%", toggleActions: "play none none reverse" } }
+                    );
+                }
+                
+                const link = section.querySelector('.proj-link');
+                if(link) {
+                    gsap.fromTo(link,
+                        { y: "120%", skewY: 8, opacity: 0 },
+                        { y: "0%", skewY: 0, opacity: 1, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: section, start: "top 60%", toggleActions: "play none none reverse" } }
+                    );
+                }
+
+                const line = section.querySelector('.section-line');
+                if(line) {
+                    gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: "expo.out", scrollTrigger: { trigger: section, start: "top 80%", toggleActions: "play none none reverse" } });
+                }
+
+                const images = section.querySelectorAll('.proj-img-wrap');
+                images.forEach((wrap) => {
+                    gsap.to(wrap, {
+                        opacity: 1,
+                        duration: 1.5,
+                        ease: "power2.out",
+                        scrollTrigger: { trigger: wrap, start: "top 80%", toggleActions: "play none none reverse" }
+                    });
+                });
+            });
+
+            // Animasi Footer
+            const contactTopTl = gsap.timeline({ scrollTrigger: { trigger: "#contact", start: "top 85%", toggleActions: "play none none reset" } });
+            contactTopTl.fromTo(".contact-title", { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 }, { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.5, ease: "power4.out" })
+            .fromTo(".anim-contact-top", { y: "120%", skewY: 8, letterSpacing: "0.1em", opacity: 0 }, { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.2, stagger: { amount: 0.6, from: "start", ease: "power2.out" }, ease: "power4.out" }, "-=1.1" );
+            gsap.fromTo(".anim-contact-bottom", { y: "120%", skewY: 8, letterSpacing: "0.1em", opacity: 0 }, { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.2, stagger: 0.1, ease: "power4.out", scrollTrigger: { trigger: ".anim-contact-bottom", start: "top 95%", toggleActions: "play none none reset" } });
+        });
+    </script>
+</body>
+</html>

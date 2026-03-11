@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ikrom Bahari | Network & Web Developer</title>
+    
+    <link rel="icon" href="assets/icon.png" type="image/jpg">
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+    <script>
+        // Logika Tema (Wajib diproses sebelum body dimuat agar tidak kedip putih saat dark mode)
+        if (history.scrollRestoration) { history.scrollRestoration = 'manual'; }
+        window.scrollTo(0, 0);
+
+        const savedTheme = localStorage.getItem('theme');
+        const hour = new Date().getHours();
+        const isNightTime = hour >= 18 || hour < 6; 
+        window.currentActivePhase = isNightTime ? 'night' : 'day';
+        const savedPhase = localStorage.getItem('themePhase');
+
+        let isDark = isNightTime; 
+        if (savedPhase === window.currentActivePhase && savedTheme) { isDark = savedTheme === 'dark'; }
+        if (isDark) { document.documentElement.classList.add('dark'); } 
+        else { document.documentElement.classList.remove('dark'); }
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { bg: 'var(--color-bg)', ink: 'var(--color-ink)', grayLine: 'var(--color-gray)' },
+                    fontFamily: { serif: ['"DM Serif Display"', 'serif'], sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-ink selection:text-bg overflow-x-hidden bg-bg transition-colors duration-500">
+
+    <div id="custom-cursor"></div>
+    <img src="" alt="Project Preview" id="project-preview" class="project-preview-img shadow-2xl">
+
+    <button id="theme-toggle" class="theme-hidden fixed bottom-6 right-6 md:bottom-8 md:left-12 md:right-auto w-12 h-12 md:w-14 md:h-14 rounded-full border-[2px] border-ink bg-bg text-ink flex items-center justify-center z-[100] cursor-none transition-all duration-500 group">
+        <div class="group-hover:rotate-[360deg] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] w-full h-full flex items-center justify-center">
+            <span id="theme-icon" class="inline-block text-xl md:text-2xl font-sans font-bold"></span>
+        </div>
+    </button>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full flex justify-between items-center px-4 py-6 md:px-12 md:py-8 z-50 bg-transparent nav-visible opacity-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] mix-blend-difference">
+        <a href="#home" class="roll-link nav-item-home relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
+            <div class="roll-text relative">
+                <span class="block">home</span><span class="block absolute top-full left-0">home</span>
+            </div>
+            <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </a>
+        <a href="#about" class="roll-link nav-item-group relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
+            <div class="roll-text relative">
+                <span class="block">about</span><span class="block absolute top-full left-0">about</span>
+            </div>
+            <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </a>
+        <a href="projects.html" class="roll-link nav-item-group relative group overflow-hidden h-[25px] md:h-[40px] pb-1 md:pb-3 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
+            <div class="roll-text relative">
+                <span class="block">projects</span><span class="block absolute top-full left-0">projects</span>
+            </div>
+            <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </a>
+        <a href="#contact" class="roll-link nav-item-group relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
+            <div class="roll-text relative">
+                <span class="block">contact</span><span class="block absolute top-full left-0">contact</span>
+            </div>
+            <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </a>
+    </nav>
+
+    <main>
+
+        <section id="home" class="relative h-screen w-full flex flex-col justify-center px-6 md:px-12 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+                <div class="mask-container pb-4">
+                    <h1 id="hello-text" class="font-serif text-[18vw] md:text-[276px] leading-none text-center tracking-tighter text-ink"></h1>
+                </div>
+            </div>
+            <div id="bio-wrapper" class="relative z-0 w-full mb-8 mt-12 md:mt-0 will-change-transform">
+                <div class="mask-container"><h1 class="bio-line font-serif text-4xl sm:text-6xl md:text-[140px] leading-[1.1] md:leading-[0.9] text-ink text-left translate-y-full pb-2 md:pb-4">I’m Ikrom Bahari</h1></div>
+                <div class="mask-container"><h1 class="bio-line font-serif text-4xl sm:text-6xl md:text-[140px] leading-[1.1] md:leading-[0.9] text-ink text-left translate-y-full pb-2 md:pb-4">Network Engineer</h1></div>
+                <div class="mask-container"><h1 class="bio-line font-serif text-4xl sm:text-6xl md:text-[140px] leading-[1.1] md:leading-[0.9] text-ink text-left translate-y-full pb-2 md:pb-4">& Web Developer.</h1></div>
+            </div>
+            <div id="hero-line-container" class="w-full relative z-20 opacity-0 translate-y-10 will-change-transform">
+                <div class="w-full h-[3px] md:h-[5px] bg-ink"></div>
+                <div class="w-full h-screen bg-bg absolute top-full left-0 transition-colors duration-500"></div>
+            </div>
+        </section>
+
+        <section id="about" class="pt-24 pb-24 md:pt-32 md:pb-32 px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 border-b border-grayLine bg-bg relative z-20 transition-colors duration-500 scroll-mt-10">
+            <div class="flex flex-col justify-start"> 
+                <div class="mask-container mb-8 md:mb-12 pb-4">
+                    <h2 class="anim-section-title font-serif text-5xl sm:text-6xl md:text-[130px] leading-[0.85] text-ink translate-y-full opacity-0">who am I</h2>
+                </div>
+                <div class="pb-2">
+                    <p class="anim-text-up font-sans text-lg md:text-[22px] leading-relaxed text-ink/90 text-left md:text-justify opacity-0">
+                        I am a Computer Engineering undergraduate at Indonesia University of Education with a deep passion for Network Engineering and Web Development. Equipped with practical experience in architecting network infrastructures and building robust full-stack web applications. I am actively seeking an internship opportunity to gain hands-on industry experience, collaborate with dynamic teams, and make tangible contributions to real-world projects and daily operations.
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-col justify-center items-center h-full mt-4 md:mt-0">
+                <div class="flex flex-col items-center gap-8 md:gap-10">
+                    <div id="photo-frame" class="w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full bg-grayLine border-[4px] md:border-[6px] border-ink flex items-center justify-center overflow-hidden opacity-0 scale-75 transition-colors duration-500">
+                        <img src="assets/profil.jpg" alt="Ikrom Bahari" class="parallax-img w-full h-full object-cover will-change-transform hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <a href="#contact" id="connect-btn" class="btn-group relative inline-flex items-center justify-center border-2 border-ink border-solid rounded-full px-8 py-2 md:px-10 md:py-3 font-sans text-lg md:text-[23px] font-bold cursor-none opacity-0 translate-y-10 overflow-hidden transition-colors duration-500">
+                        <div class="btn-fill"></div>
+                        <div class="w-full h-[25px] md:h-[30px] overflow-hidden relative z-10 btn-text flex items-center justify-center">
+                            <div class="btn-roll-text relative w-full">
+                                <span class="block text-center w-full">let’s connect</span>
+                                <span class="block absolute top-full left-0 w-full text-center">let’s connect</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-20 px-6 md:px-12 bg-bg relative z-20 transition-colors duration-500">
+            <div class="mask-container mb-6 md:mb-8 pb-4">
+                <h2 class="anim-section-title font-serif text-5xl sm:text-6xl md:text-[130px] leading-[0.85] text-ink translate-y-full opacity-0">what i do</h2>
+            </div>
+            <div class="w-full h-[2px] bg-grayLine draw-line"></div>
+            <div class="flex flex-col">
+                <div class="service-item py-8 md:py-10 flex flex-col md:flex-row justify-between md:items-center items-start group cursor-none relative">
+                    <div class="opacity-0 anim-item-typo">
+                        <h3 class="font-sans text-2xl sm:text-3xl md:text-5xl font-semibold text-ink group-hover:translate-x-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">network engineering</h3>
+                    </div>
+                    <div class="opacity-0 anim-item-typo mt-2 md:mt-0">
+                        <div class="text-left md:text-right text-sm md:text-base text-ink/70 group-hover:translate-x-4 transition-transform duration-500 delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                            <p class="font-sans font-bold">Network Security</p><p class="font-sans font-bold">Linux System Administration</p><p class="font-sans font-bold">Cryptography</p>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine draw-line z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
+                </div>
+
+                <div class="service-item py-8 md:py-10 flex flex-col md:flex-row justify-between md:items-center items-start group cursor-none relative">
+                    <div class="opacity-0 anim-item-typo">
+                        <h3 class="font-sans text-2xl sm:text-3xl md:text-5xl font-semibold text-ink group-hover:translate-x-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">web development</h3>
+                    </div>
+                    <div class="opacity-0 anim-item-typo mt-2 md:mt-0">
+                        <div class="text-left md:text-right text-sm md:text-base text-ink/70 group-hover:translate-x-4 transition-transform duration-500 delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                            <p class="font-sans font-bold">Frontend Development</p><p class="font-sans font-bold">Backend Development</p><p class="font-sans font-bold">Database Design</p>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine draw-line z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
+                </div>
+
+                <div class="service-item py-8 md:py-10 flex flex-col md:flex-row justify-between md:items-center items-start group cursor-none relative">
+                    <div class="opacity-0 anim-item-typo">
+                        <h3 class="font-sans text-2xl sm:text-3xl md:text-5xl font-semibold text-ink group-hover:translate-x-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">machine learning</h3>
+                    </div>
+                    <div class="opacity-0 anim-item-typo mt-2 md:mt-0">
+                        <div class="text-left md:text-right text-sm md:text-base text-ink/70 group-hover:translate-x-4 transition-transform duration-500 delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                            <p class="font-sans font-bold">Computer Vision</p><p class="font-sans font-bold">Object Detection</p><p class="font-sans font-bold">AI-IoT Integration</p>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine draw-line z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
+                </div>
+
+                <div class="service-item py-8 md:py-10 flex flex-col md:flex-row justify-between md:items-center items-start group cursor-none relative">
+                    <div class="opacity-0 anim-item-typo">
+                        <h3 class="font-sans text-2xl sm:text-3xl md:text-5xl font-semibold text-ink group-hover:translate-x-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">embedded system</h3>
+                    </div>
+                    <div class="opacity-0 anim-item-typo mt-2 md:mt-0">
+                        <div class="text-left md:text-right text-sm md:text-base text-ink/70 group-hover:translate-x-4 transition-transform duration-500 delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                            <p class="font-sans font-bold">IoT Development</p><p class="font-sans font-bold">Smart Device Solutions</p><p class="font-sans font-bold">Real-time Monitoring</p>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine draw-line z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-20 px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 border-b border-grayLine bg-bg relative z-20 transition-colors duration-500">
+            <div class="md:col-span-4">
+                <div class="sticky top-24 md:top-32">
+                    <div class="mask-container pb-4">
+                        <h2 class="anim-section-title font-serif text-5xl md:text-[130px] leading-[0.85] text-ink translate-y-full opacity-0">experi<br>ence</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="md:col-span-8 flex flex-col border-t-[2px] border-grayLine transition-colors duration-500">
+                <div class="exp-item relative group py-8 md:py-12 cursor-default opacity-0">
+                    <ul class="list-disc ml-4 text-sm font-semibold text-ink/50 group-hover:text-ink transition-colors duration-500 mb-2"><li>June 2025 - Jan 2026</li></ul>
+                    <h3 class="font-sans text-2xl md:text-3xl font-bold mb-1 text-ink group-hover:translate-x-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">Pers Lingkungan Mahasiswa Kampus UPI Di Cibiru</h3>
+                    <p class="font-bold text-sm md:text-base mb-3 md:mb-4 text-ink/80 group-hover:text-ink group-hover:translate-x-4 transition-all duration-500 delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]">Anggota Divisi Layouter</p>
+                    <p class="font-medium text-sm text-ink/60 group-hover:text-ink/80 group-hover:translate-x-4 transition-all duration-500 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)]">Merancang desain visual untuk konten podcast, media promosi, dan publikasi kegiatan organisasi</p>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
+                </div>
+                
+                <div class="exp-item relative group py-8 md:py-12 cursor-default opacity-0">
+                    <ul class="list-disc ml-4 text-sm font-semibold text-ink/50 group-hover:text-ink transition-colors duration-500 mb-2"><li>July 2025</li></ul>
+                    <h3 class="font-sans text-2xl md:text-3xl font-bold mb-1 text-ink group-hover:translate-x-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">TRIAS BAKTI 2025</h3>
+                    <p class="font-bold text-sm md:text-base mb-3 md:mb-4 text-ink/80 group-hover:text-ink group-hover:translate-x-4 transition-all duration-500 delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]">Staff Divisi Ideas Teknik Komputer</p>
+                    <p class="font-medium text-sm text-ink/60 group-hover:text-ink/80 group-hover:translate-x-4 transition-all duration-500 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)]">Menguji fungsionalitas website, memperbaiki bug, dan melakukan deployment ke server production</p>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
+                </div>
+                
+                <div class="exp-item relative group py-8 md:py-12 cursor-default opacity-0">
+                    <ul class="list-disc ml-4 text-sm font-semibold text-ink/50 group-hover:text-ink transition-colors duration-500 mb-2"><li>Dec 2024</li></ul>
+                    <h3 class="font-sans text-2xl md:text-3xl font-bold mb-1 text-ink group-hover:translate-x-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">Latihan Kepemimpinan Mahasiswa XXXIV Kampus UPI di Cibiru 2024</h3>
+                    <p class="font-bold text-sm md:text-base mb-3 md:mb-4 text-ink/80 group-hover:text-ink group-hover:translate-x-4 transition-all duration-500 delay-75 ease-[cubic-bezier(0.16,1,0.3,1)]">Staff Divisi Operator</p>
+                    <p class="font-medium text-sm text-ink/60 group-hover:text-ink/80 group-hover:translate-x-4 transition-all duration-500 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)]">Bertanggung jawab atas operasional multimedia (proyektor dan sound system) selama acara</p>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-10"></div>
+                </div>
+                
+                <div class="mt-8 md:mt-12 flex justify-start opacity-0 exp-btn">
+                    <a href="assets/cv-ikrom_bahari.pdf" download target="_blank" class="btn-group relative inline-flex items-center justify-center border-2 border-ink border-solid rounded-full px-8 py-2 md:px-10 md:py-3 font-sans text-lg md:text-[23px] font-bold cursor-none overflow-hidden transition-colors duration-500">
+                        <div class="btn-fill"></div>
+                        <div class="w-full h-[25px] md:h-[30px] overflow-hidden relative z-10 btn-text flex items-center justify-center">
+                            <div class="btn-roll-text relative w-full">
+                                <span class="block text-center w-full">download cv</span>
+                                <span class="block absolute top-full left-0 w-full text-center">download cv</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-span-1 md:col-span-12 w-full border-b-[3px] md:border-b-[5px] border-ink z-10 relative mt-8 md:mt-12 transition-colors duration-500"></div>
+        </section>
+
+        <section id="projects" class="py-16 md:py-20 px-6 md:px-12 bg-bg relative z-20 transition-colors duration-500">
+            <div class="mask-container mb-8 md:mb-14 pb-4">
+                <h2 class="anim-section-title font-serif text-5xl sm:text-6xl md:text-[130px] md:mb-14 text-ink translate-y-full opacity-0">projects</h2>
+            </div>
+            <div class="border-t-2 border-grayLine transition-colors duration-500 mb-2"></div>
+            
+            <div class="flex flex-col project-focus-group">
+                
+                <a href="projects.html#sistem-absensi" data-image="assets/sistem-absensi/alat.jpg" class="project-card project-combo-item group py-8 md:py-12 px-2 sm:px-4 md:px-6 -mx-2 sm:-mx-4 md:-mx-6 block opacity-0 cursor-none relative overflow-hidden transition-colors duration-300">
+                    <div class="flex justify-between items-center md:items-center relative z-10">
+                        <div class="w-10/12 md:w-11/12 pr-4">
+                            <div class="project-roll overflow-hidden relative mb-1 md:mb-2">
+                                <div class="roll-content relative">
+                                    <h3 class="font-sans text-[20px] leading-tight md:leading-normal sm:text-2xl md:text-4xl font-bold text-ink">Face Recognition Attendance & Drunk Detection System</h3>
+                                    <h3 class="font-sans text-[20px] leading-tight md:leading-normal sm:text-2xl md:text-4xl font-bold text-ink absolute top-full left-0 w-full">Sistem Absensi Face Recognition Dengan Integrasi Deteksi Kenakalan Remaja</h3>
+                                </div>
+                            </div>
+                            <p class="text-ink/60 group-hover:text-ink font-bold text-xs md:text-base transition-colors duration-500 mt-2 md:mt-0">Web Development, Computer Vision Systems, IoT Development</p>
+                        </div>
+                        <span class="text-2xl md:text-4xl text-ink transform translate-x-0 opacity-100 md:translate-x-8 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.5,0,0,1)]">↗</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine transition-colors duration-500 z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink progressive-line z-10"></div>
+                </a>
+
+                <a href="projects.html#kalkulator-warisan" data-image="assets/kalkulator-warisan/Loading screen.png" class="project-card project-combo-item group py-8 md:py-12 px-2 sm:px-4 md:px-6 -mx-2 sm:-mx-4 md:-mx-6 block opacity-0 cursor-none relative overflow-hidden transition-colors duration-300">
+                    <div class="flex justify-between items-center md:items-center relative z-10">
+                        <div class="w-10/12 md:w-11/12 pr-4">
+                            <div class="project-roll overflow-hidden relative mb-1 md:mb-2">
+                                <div class="roll-content relative">
+                                    <h3 class="font-sans text-[20px] leading-tight md:leading-normal sm:text-2xl md:text-4xl font-bold text-ink">Islamic Inheritance (Faraid) Calculator</h3>
+                                    <h3 class="font-sans text-[20px] leading-tight md:leading-normal sm:text-2xl md:text-4xl font-bold text-ink absolute top-full left-0 w-full">Sistem Perhitungan Warisan Berbasis Mobile Application</h3>
+                                </div>
+                            </div>
+                            <p class="text-ink/60 group-hover:text-ink font-bold text-xs md:text-base transition-colors duration-500 mt-2 md:mt-0">Mobile App Development</p>
+                        </div>
+                        <span class="text-2xl md:text-4xl text-ink transform translate-x-0 opacity-100 md:translate-x-8 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.5,0,0,1)]">↗</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine transition-colors duration-500 z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink progressive-line z-10"></div>
+                </a>
+
+                <a href="projects.html#smart-waste" data-image="assets/pemilah-sampah/alat.jpg" class="project-card project-combo-item group py-8 md:py-12 px-2 sm:px-4 md:px-6 -mx-2 sm:-mx-4 md:-mx-6 block opacity-0 cursor-none relative overflow-hidden transition-colors duration-300">
+                    <div class="flex justify-between items-center md:items-center relative z-10">
+                        <div class="w-10/12 md:w-11/12 pr-4">
+                            <div class="project-roll overflow-hidden relative mb-1 md:mb-2">
+                                <div class="roll-content relative">
+                                    <h3 class="font-sans text-[20px] leading-tight md:leading-normal sm:text-2xl md:text-4xl font-bold text-ink">YOLOv8 & ESP32 Automatic Waste Sorting System</h3>
+                                    <h3 class="font-sans text-[20px] leading-tight md:leading-normal sm:text-2xl md:text-4xl font-bold text-ink absolute top-full left-0 w-full">Sistem Pemilah Sampah Otomatis Berbasis YOLOv8 and ESP32 Microcontroller</h3>
+                                </div>
+                            </div>
+                            <p class="text-ink/60 group-hover:text-ink font-bold text-xs md:text-base transition-colors duration-500 mt-2 md:mt-0">IoT Development, AI-IoT Integration</p>
+                        </div>
+                        <span class="text-2xl md:text-4xl text-ink transform translate-x-0 opacity-100 md:translate-x-8 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.5,0,0,1)]">↗</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine transition-colors duration-500 z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink progressive-line z-10"></div>
+                </a>
+
+                <a href="projects.html#self-photobooth" data-image="assets/self-photobooth/landing.jpg" class="project-card project-combo-item group py-8 md:py-12 px-2 sm:px-4 md:px-6 -mx-2 sm:-mx-4 md:-mx-6 block opacity-0 cursor-none relative overflow-hidden transition-colors duration-300">
+                    <div class="flex justify-between items-center md:items-center relative z-10">
+                        <div class="w-10/12 md:w-11/12 pr-4">
+                            <div class="project-roll overflow-hidden relative mb-1 md:mb-2">
+                                <div class="roll-content relative">
+                                    <h3 class="font-sans text-[20px] leading-tight md:leading-normal sm:text-2xl md:text-4xl font-bold text-ink">Self Photobooth Website</h3>
+                                    <h3 class="font-sans text-[20px] leading-tight md:leading-normal sm:text-2xl md:text-4xl font-bold text-ink absolute top-full left-0 w-full">Self Photobooth Website</h3>
+                                </div>
+                            </div>
+                            <p class="text-ink/60 group-hover:text-ink font-bold text-xs md:text-base transition-colors duration-500 mt-2 md:mt-0">Web Development</p>
+                        </div>
+                        <span class="text-2xl md:text-4xl text-ink transform translate-x-0 opacity-100 md:translate-x-8 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.5,0,0,1)]">↗</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-grayLine transition-colors duration-500 z-0"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-ink progressive-line z-10"></div>
+                </a>
+
+                <div class="-mx-2 sm:-mx-4 md:-mx-6 border-b-[3px] md:border-b-[5px] border-ink z-10 relative mt-12 md:mt-16 transition-colors duration-500"></div>
+
+            </div>
+        </section>
+
+        <footer id="contact" class="bg-bg w-full relative z-20 px-6 md:px-12 transition-colors duration-500">
+            <div class="w-full py-20 md:py-32 flex flex-col items-start"> 
+                <div class="mask-container mb-12 md:mb-24 pb-4">
+                    <h2 class="contact-title font-serif text-5xl sm:text-6xl md:text-[130px] leading-none text-left text-ink opacity-0 will-change-transform">contact</h2> 
+                </div>
+                
+                <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-32">
+                    <div class="flex flex-col items-start text-left"> 
+                        <div class="mask-container mb-2">
+                            <span class="anim-contact-top inline-block font-sans font-bold text-sm md:text-base text-ink/60 opacity-0 will-change-transform">email</span>
+                        </div>
+                        <div class="mask-container">
+                            <a href="mailto:ikrombahari445@gmail.com" class="anim-contact-top roll-link relative group overflow-hidden inline-block font-serif text-[6.5vw] md:text-5xl cursor-none opacity-0 will-change-transform"> 
+                                <div class="roll-text relative">
+                                    <span class="block pb-2 md:pb-3 text-ink">ikrombahari445@gmail.com</span>
+                                    <span class="block absolute top-full left-0 w-full text-left pb-2 md:pb-3 text-ink">ikrombahari445@gmail.com</span> 
+                                </div>
+                                <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-start text-left"> 
+                        <div class="mask-container mb-2">
+                            <span class="anim-contact-top inline-block font-sans font-bold text-sm md:text-base text-ink/60 opacity-0 will-change-transform">social</span>
+                        </div>
+                        <div class="flex flex-col gap-2 md:gap-3 items-start"> 
+                            <div class="mask-container">
+                                <a href="https://github.com/krompium" target="_blank" class="anim-contact-top roll-link relative group overflow-hidden inline-block font-serif text-3xl md:text-5xl cursor-none opacity-0 will-change-transform">    
+                                    <div class="roll-text relative">
+                                        <span class="block pb-1 md:pb-3 text-ink">github</span>
+                                        <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-3 text-ink">github</span> 
+                                    </div>
+                                    <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                                </a>
+                            </div>
+                            <div class="mask-container">
+                                <a href="https://instagram.com/ikkromm" target="_blank" class="anim-contact-top roll-link relative group overflow-hidden inline-block font-serif text-3xl md:text-5xl cursor-none opacity-0 will-change-transform">
+                                    <div class="roll-text relative">
+                                        <span class="block pb-1 md:pb-3 text-ink">instagram</span>
+                                        <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-3 text-ink">instagram</span> 
+                                    </div>
+                                    <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                                </a>
+                            </div>
+                            <div class="mask-container">
+                                <a href="https://linkedin.com/in/ikrom-bahari" target="_blank" class="anim-contact-top roll-link relative group overflow-hidden inline-block font-serif text-3xl md:text-5xl cursor-none opacity-0 will-change-transform">
+                                    <div class="roll-text relative">
+                                        <span class="block pb-1 md:pb-3 text-ink">linkedin</span>
+                                        <span class="block absolute top-full left-0 w-full text-left pb-1 md:pb-3 text-ink">linkedin</span> 
+                                    </div>
+                                    <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full border-t-[3px] border-b-[3px] md:border-t-[5px] md:border-b-[5px] border-ink py-20 md:py-32 flex justify-center items-center cursor-default transition-colors duration-500">
+                <div id="footer-bye" class="flex justify-center flex-wrap gap-x-3 md:gap-x-[2vw] cursor-none group">
+                    <div class="overflow-hidden inline-block">
+                        <div class="ascend-word opacity-0 translate-y-[120%]">
+                            <div class="word-roller relative">
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink pt-2 pb-4 md:pt-4 md:pb-8">nice</span>
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink absolute top-full left-0 w-full text-center pt-2 pb-4 md:pt-4 md:pb-8">nice</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden inline-block">
+                        <div class="ascend-word opacity-0 translate-y-[120%]">
+                            <div class="word-roller relative">
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink pt-2 pb-4 md:pt-4 md:pb-8">to</span>
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink absolute top-full left-0 w-full text-center pt-2 pb-4 md:pt-4 md:pb-8">to</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden inline-block">
+                        <div class="ascend-word opacity-0 translate-y-[120%]">
+                            <div class="word-roller relative">
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink pt-2 pb-4 md:pt-4 md:pb-8">meet</span>
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink absolute top-full left-0 w-full text-center pt-2 pb-4 md:pt-4 md:pb-8">meet</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden inline-block">
+                        <div class="ascend-word opacity-0 translate-y-[120%]">
+                            <div class="word-roller relative">
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink pt-2 pb-4 md:pt-4 md:pb-8">you</span>
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink absolute top-full left-0 w-full text-center pt-2 pb-4 md:pt-4 md:pb-8">you</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full py-8 md:py-12 flex justify-center items-center gap-4 md:gap-12 flex-wrap border-b-[3px] md:border-b-[5px] border-ink transition-colors duration-500">
+                <div class="mask-container">
+                    <a href="#home" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
+                        <div class="roll-text relative">
+                            <span class="block pb-1 md:pb-2 text-ink">home</span>
+                            <span class="block absolute top-full left-0 w-full text-center pb-1 md:pb-2 text-ink">home</span>
+                        </div>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </a>
+                </div>
+                <div class="mask-container">
+                    <a href="#about" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
+                        <div class="roll-text relative">
+                            <span class="block pb-1 md:pb-2 text-ink">about</span>
+                            <span class="block absolute top-full left-0 w-full text-center pb-1 md:pb-2 text-ink">about</span>
+                        </div>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </a>
+                </div>
+                <div class="mask-container">
+                    <a href="projects.html" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
+                        <div class="roll-text relative">
+                            <span class="block pb-1 md:pb-2 text-ink">projects</span>
+                            <span class="block absolute top-full left-0 w-full text-center pb-1 md:pb-2 text-ink">projects</span>
+                        </div>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </a>
+                </div>
+                <div class="mask-container">
+                    <a href="#contact" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
+                        <div class="roll-text relative">
+                            <span class="block pb-1 md:pb-2 text-ink">contact</span>
+                            <span class="block absolute top-full left-0 w-full text-center pb-1 md:pb-2 text-ink">contact</span>
+                        </div>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full py-6 md:py-8 flex flex-row justify-between items-center gap-4">
+                <div class="mask-container pb-2">
+                    <div class="anim-contact-bottom font-sans font-bold text-sm md:text-[23px] text-ink opacity-0 will-change-transform">&copy; 2026</div>
+                </div>
+                <div class="mask-container pb-2">
+                    <div class="anim-contact-bottom font-sans font-bold text-sm md:text-[23px] text-ink opacity-0 will-change-transform">bandung</div>
+                </div>
+                <div class="mask-container pb-2">
+                    <div id="clock-container" class="anim-contact-bottom flex items-center font-sans font-bold text-sm md:text-[23px] text-ink opacity-0 will-change-transform"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            gsap.registerPlugin(ScrollTrigger);
+            const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
+
+            // Animasi Hello World (Huruf per huruf)
+            const helloText = document.getElementById('hello-text');
+            const textStr = "hello world";
+            helloText.innerHTML = ''; 
+            textStr.split('').forEach(char => {
+                const span = document.createElement('span');
+                span.className = 'char inline-block will-change-transform'; 
+                span.innerHTML = char === ' ' ? '&nbsp;' : char; 
+                helloText.appendChild(span);
+            });
+
+            // Master Timeline Hero
+            tl.fromTo(".char", { y: "120%" }, { y: "0%", duration: 1.2, stagger: 0.05, ease: "power4.out" })
+            .to(".char", { y: "-120%", duration: 0.8, stagger: 0.03, ease: "power3.in", delay: 0.6 })
+            .to(".bio-line", { y: "0%", duration: 1.5, stagger: 0.2, ease: "power4.out" }, "-=0.4") 
+            .to("#hero-line-container", { y: 0, opacity: 1, duration: 1.2, ease: "expo.out" }, "-=1.0")
+            .set("#navbar", { opacity: 1 }, "<") 
+            .fromTo(".nav-item-home", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1, ease: "expo.out" }, "-=1.0")
+            .fromTo(".nav-item-group", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1, stagger: 0, ease: "expo.out" }, "-=0.8")
+            .add(() => {
+                const themeToggle = document.getElementById('theme-toggle');
+                if(themeToggle) { themeToggle.classList.remove('theme-hidden'); themeToggle.classList.add('theme-visible'); }
+            }, "-=0.5");
+
+            // Efek parallax saat scroll khusus Hero Section
+            gsap.to("#bio-wrapper", { y: "85vh", ease: "none", scrollTrigger: { trigger: "#home", start: "top top", end: "100% top", scrub: true }});
+
+            // Animasi Section Title umum
+            gsap.utils.toArray('.anim-section-title').forEach(title => {
+                gsap.fromTo(title, { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 }, { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.5, ease: "power4.out", scrollTrigger: { trigger: title.parentElement, start: "top 85%", toggleActions: "play none none reset" } });
+            });
+
+            // Animasi Khusus About
+            gsap.fromTo(".anim-text-up.font-sans", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.5, ease: "power3.out", scrollTrigger: { trigger: "#about p", start: "top 85%", toggleActions: "play none none reset" } });
+            gsap.fromTo("#photo-frame", { opacity: 0, scale: 0.8, rotation: -5 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.5, ease: "back.out(1.2)", scrollTrigger: { trigger: "#photo-frame", start: "top 85%", toggleActions: "play none none reset" } });
+            gsap.fromTo(".draw-line:first-of-type", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".draw-line:first-of-type", start: "top 85%", toggleActions: "play none none reset" } });
+            
+            // Animasi Khusus What I Do (Service items)
+            document.querySelectorAll('.service-item').forEach((item) => {
+                const line = item.querySelector('.draw-line');
+                const contents = item.querySelectorAll('.anim-item-typo');
+                const tlService = gsap.timeline({ scrollTrigger: { trigger: item, start: "top 85%", toggleActions: "play none none reset" } });
+                if(line) { tlService.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "expo.inOut" }); }
+                tlService.fromTo(contents, { y: 60, skewX: -15, opacity: 0 }, { y: 0, skewX: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: "expo.out" }, "-=0.7");
+            });
+
+            // Fungsi Stagger umum untuk Experience & Project Card
+            const animateDynamicStagger = (selector, trigger) => {
+                gsap.fromTo(selector, { y: 80, opacity: 0, skewY: 5 }, { y: 0, opacity: 1, skewY: 0, duration: 1.5, stagger: { amount: 0.5, ease: "power2.out" }, ease: "expo.out", scrollTrigger: { trigger: trigger, start: "top 85%", toggleActions: "play none none reset" } });
+            };
+            animateDynamicStagger(".exp-item", ".exp-item");         
+            animateDynamicStagger(".project-card", ".project-card"); 
+
+            // Animasi Tombol Connect & Download CV
+            gsap.fromTo("#connect-btn", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, ease: "back.out(1.5)", scrollTrigger: { trigger: "#connect-btn", start: "top 90%", toggleActions: "play none none reset" } });
+            gsap.fromTo(".exp-btn", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, ease: "back.out(1.5)", scrollTrigger: { trigger: ".exp-btn", start: "top 90%", toggleActions: "play none none reset" } });
+            
+            // Animasi Footer Khusus
+            const contactTopTl = gsap.timeline({ 
+                scrollTrigger: { 
+                    trigger: "#contact", 
+                    start: "top 90%",
+                    toggleActions: "play none none reset" 
+                } 
+            });
+            
+            contactTopTl.fromTo(".contact-title", 
+                { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 }, 
+                { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.5, ease: "power4.out" }
+            )
+            .fromTo(".anim-contact-top", 
+                { y: "120%", skewY: 8, letterSpacing: "0.1em", opacity: 0 }, 
+                { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.2, stagger: { amount: 0.6, from: "start", ease: "power2.out" }, ease: "power4.out" }, 
+                "-=1.1" 
+            );
+
+            // Animasi navbar bawah, copyright, dan jam digital
+            gsap.fromTo(".anim-contact-bottom", 
+                { y: "120%", skewY: 8, letterSpacing: "0.1em", opacity: 0 }, 
+                { 
+                    y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.2, stagger: 0.1, ease: "power4.out", 
+                    scrollTrigger: { 
+                        trigger: "#footer-bye", 
+                        start: "top 85%",
+                        toggleActions: "play none none reset" 
+                    } 
+                }
+            );
+
+            // Logika "Nice To Meet You" Rolling
+            let dynamicRollTimer;
+            let isHoveringFooter = false;
+
+            function rollRandomWord() {
+                if (isHoveringFooter) return; 
+                const rollers = document.querySelectorAll('.word-roller');
+                if (rollers.length === 0) return;
+                const randomIndex = Math.floor(Math.random() * rollers.length);
+                const target = rollers[randomIndex];
+
+                gsap.fromTo(target, { y: "0%" }, { 
+                    y: "-100%", duration: 0.8, ease: "back.inOut(1.2)", 
+                    onComplete: () => {
+                        gsap.set(target, { y: "0%" }); 
+                        if (!isHoveringFooter) dynamicRollTimer = setTimeout(rollRandomWord, Math.random() * 1500 + 1000);
+                    }
+                });
+            }
+
+            gsap.fromTo(".ascend-word", { y: "120%", opacity: 0 }, { 
+                y: "0%", opacity: 1, duration: 1.2, stagger: 0.15, ease: "expo.out", 
+                scrollTrigger: { 
+                    trigger: "#footer-bye", start: "top 90%", toggleActions: "play none none reset", 
+                    onEnter: () => {
+                        if(!window.rollingStarted) {
+                            window.rollingStarted = true;
+                            dynamicRollTimer = setTimeout(rollRandomWord, 1000);
+                        }
+                    },
+                    onLeaveBack: () => {
+                        window.rollingStarted = false;
+                        clearTimeout(dynamicRollTimer);
+                        gsap.killTweensOf('.word-roller');
+                        gsap.set('.word-roller', { y: "0%" });
+                    }
+                } 
+            });
+
+            const footerBye = document.getElementById('footer-bye');
+            if (footerBye) {
+                footerBye.addEventListener('mouseenter', () => {
+                    isHoveringFooter = true;
+                    clearTimeout(dynamicRollTimer); 
+                    gsap.killTweensOf('.word-roller'); 
+                    gsap.to('.word-roller', { y: "-100%", duration: 0.6, stagger: 0.05, ease: "expo.out" });
+                });
+
+                footerBye.addEventListener('mouseleave', () => {
+                    gsap.to('.word-roller', { 
+                        y: "0%", duration: 0.6, stagger: 0.05, ease: "expo.out",
+                        onComplete: () => {
+                            isHoveringFooter = false;
+                            clearTimeout(dynamicRollTimer);
+                            dynamicRollTimer = setTimeout(rollRandomWord, 500); 
+                        }
+                    });
+                });
+            }
+            
+            // Image Preview Melayang Khusus Halaman Index
+            const previewImg = document.getElementById('project-preview');
+            let isScrolling = false;
+            let scrollTimer;
+            
+            function showPreview(card, x, y) {
+                const imgUrl = card.getAttribute('data-image');
+                if (previewImg.src !== imgUrl) previewImg.src = imgUrl; 
+                if (!previewImg.classList.contains('project-preview-active')) {
+                    previewImg.classList.add('project-preview-active');
+                    gsap.set(previewImg, { x: x, y: y, scale: 0.5, opacity: 0 }); 
+                    gsap.to(previewImg, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)", overwrite: "auto" });
+                    document.body.classList.add('hovering');
+                }
+            }
+
+            function hidePreview() {
+                if (previewImg.classList.contains('project-preview-active')) {
+                    previewImg.classList.remove('project-preview-active');
+                    gsap.to(previewImg, { opacity: 0, scale: 0.5, duration: 0.3, ease: "power2.in", overwrite: "auto" });
+                    document.body.classList.remove('hovering');
+                }
+            }
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('mouseenter', (e) => {
+                    if(isScrolling) return; 
+                    showPreview(card, e.clientX, e.clientY);
+                });
+                card.addEventListener('mousemove', (e) => {
+                    if (!isScrolling && !previewImg.classList.contains('project-preview-active')) {
+                        showPreview(card, e.clientX, e.clientY);
+                    }
+                });
+                card.addEventListener('mouseleave', () => { hidePreview(); });
+            });
+            
+            lenis.on('scroll', () => {
+                hidePreview();
+                isScrolling = true;
+                clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(() => {
+                    isScrolling = false;
+                    const el = document.elementFromPoint(mouseX, mouseY);
+                    const card = el ? el.closest('.project-card') : null;
+                    if (card) { showPreview(card, mouseX, mouseY); }
+                }, 100); 
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if(previewImg.classList.contains('project-preview-active') && !isScrolling){
+                    gsap.to(previewImg, { x: e.clientX, y: e.clientY, duration: 0.4, ease: "power3.out", overwrite: "auto" });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
