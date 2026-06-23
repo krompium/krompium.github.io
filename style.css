@@ -5,10 +5,13 @@ html.dark { --color-bg: #262626; --color-ink: #d6d6d6; --color-gray: #404040; }
 body { background-color: var(--color-bg); color: var(--color-ink); cursor: none; transition: background-color 0.5s ease, color 0.5s ease; }
 .mask-container { overflow: hidden; position: relative; }
 
-.nav-hidden { transform: translateY(-100%); }
-.nav-visible { transform: translateY(0%); }
-.theme-hidden { transform: translateY(150px) scale(0.5); opacity: 0; pointer-events: none; }
-.theme-visible { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+.nav-hidden { transform: translateY(-100%) !important; pointer-events: none; }
+.nav-visible { transform: translateY(0%) !important; pointer-events: auto; }
+.theme-hidden { transform: translateY(150px) scale(0.5) !important; opacity: 0 !important; pointer-events: none; }
+.theme-visible { transform: translateY(0) scale(1) !important; opacity: 1 !important; pointer-events: auto; }
+
+/* Desktop Navbar Blend Mode */
+#navbar { mix-blend-mode: difference; }
 
 .blend-text { color: #d6d6d6; transition: color 0.5s ease; }
 html.dark .blend-text { color: #ffffff; }
@@ -26,7 +29,6 @@ html.dark #custom-cursor { background-color: #ffffff; }
 body.hovering #custom-cursor { width: 50px; height: 50px; }
 body.hovering-massive #custom-cursor { width: 160px; height: 160px; }
 
-/* Kursor Tipe Difference Khusus untuk Halaman Projects */
 body.hovering-view #custom-cursor { 
     width: 75px; height: 75px; 
     background-color: #ffffff !important; 
@@ -82,16 +84,72 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 .lenis.lenis-scrolling iframe { pointer-events: none; }
 
-/* OPTIMASI KHUSUS MOBILE (TOUCH DEVICES) */
-@media (hover: none) and (pointer: coarse) {
+@media (max-width: 768px) {
     #custom-cursor { display: none !important; }
+    body { cursor: auto !important; }
+    a, button, .service-item, .project-card, .exp-item { 
+        cursor: pointer !important; 
+        -webkit-tap-highlight-color: transparent; 
+    }
+
+    #navbar {
+        mix-blend-mode: normal !important; 
+        background: rgba(252, 252, 250, 0.65) !important;
+        border: 1px solid rgba(38, 38, 38, 0.1) !important;
+        backdrop-filter: blur(24px) saturate(200%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255,255,255,0.8) !important;
+    }
+    html.dark #navbar {
+        background: rgba(38, 38, 38, 0.65) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+    }
+    #navbar .blend-text { color: var(--color-ink) !important; }
+    #navbar .blend-bg { background-color: var(--color-ink) !important; }
+
+    .nav-hidden { 
+        transform: translateX(-50%) translateY(150%) scale(0.8) !important; 
+        opacity: 0 !important; 
+        pointer-events: none; 
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important; 
+    }
+    .nav-visible { 
+        transform: translateX(-50%) translateY(0px) scale(1) !important; 
+        opacity: 1 !important; 
+        pointer-events: auto; 
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important; 
+    }
+
+    .theme-hidden { 
+        transform: scale(0) rotate(-90deg) !important; 
+        opacity: 0 !important; 
+        pointer-events: none; 
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important; 
+    }
+    .theme-visible { 
+        transform: scale(1) rotate(0deg) !important; 
+        opacity: 1 !important; 
+        pointer-events: auto; 
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important; 
+    }
+
+    .roll-link { height: auto !important; overflow: hidden !important; padding-bottom: 4px !important; }
+    .roll-link .roll-text span:nth-child(2) { display: none !important; }
+    .roll-link .roll-text { transform: none !important; transition: none !important; }
+    .roll-link:hover .roll-text { transform: none !important; }
+    .roll-link span.absolute { display: none !important; }
+
     .project-preview-img { display: none !important; }
-    body { cursor: auto; }
-    a, button { cursor: pointer; }
-    
     .project-roll .roll-content { transition: none !important; transform: none !important; }
     .project-roll .roll-content h3:nth-child(2) { display: none !important; }
-    
     .proj-img-wrap img { transition: none !important; transform: none !important; }
     .proj-img-wrap:hover img { transform: none !important; }
+    .project-combo-item:hover { transform: none !important; }
+
+    .btn-group:active { transform: scale(0.94) !important; opacity: 0.7 !important; transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease !important; }
+    .roll-link:active { opacity: 0.4 !important; transform: scale(0.96) !important; display: inline-block; transition: all 0.1s ease !important; }
+    .project-card { padding: 24px 16px !important; margin-left: -16px !important; margin-right: -16px !important; border-radius: 12px; transition: background-color 0.2s ease, transform 0.2s ease !important; }
+    .project-card:active { background-color: var(--color-gray) !important; transform: scale(0.97) !important; opacity: 0.8 !important; }
+    .service-item:active .anim-item-typo h3, .service-item:active .anim-item-typo div, .exp-item:active h3, .exp-item:active p { transform: translateX(12px) !important; opacity: 0.6 !important; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important; }
 }
