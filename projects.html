@@ -50,13 +50,13 @@
         <span class="cursor-text">VIEW</span>
     </div>
 
-    <button id="theme-toggle" class="theme-hidden fixed bottom-6 right-6 md:bottom-8 md:left-12 md:right-auto w-12 h-12 md:w-14 md:h-14 rounded-full border-[2px] border-ink bg-bg text-ink flex items-center justify-center z-[100] cursor-none transition-all duration-500 group">
+    <button id="theme-toggle" class="theme-hidden fixed top-6 right-6 md:top-auto md:bottom-8 md:left-12 md:right-auto w-12 h-12 md:w-14 md:h-14 rounded-full border-[2px] border-ink bg-bg text-ink flex items-center justify-center z-[100] cursor-none transition-all duration-500 group">
         <div class="group-hover:rotate-[360deg] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] w-full h-full flex items-center justify-center">
             <span id="theme-icon" class="inline-block text-xl md:text-2xl font-sans font-bold"></span>
         </div>
     </button>
 
-    <nav id="navbar" class="fixed top-0 left-0 w-full flex justify-between items-center px-4 py-6 md:px-12 md:py-8 z-50 bg-transparent nav-visible opacity-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] mix-blend-difference">
+    <nav id="navbar" class="fixed bottom-6 md:bottom-auto md:top-0 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 w-[90%] md:w-full flex justify-around md:justify-between items-center px-4 py-6 md:px-12 md:py-8 z-[100] bg-transparent nav-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] border md:border-none border-grayLine/50 rounded-full md:rounded-none">
         <a href="index.html" class="roll-link nav-item-home relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
             <div class="roll-text relative">
                 <span class="block">home</span><span class="block absolute top-full left-0">home</span>
@@ -75,7 +75,7 @@
 
         <section id="hero-wrapper" class="relative h-[70vh] md:h-[80vh] pt-24 w-full flex flex-col justify-end px-6 md:px-12 pb-16 md:pb-20 overflow-hidden transition-colors duration-500">
             <div class="relative z-10 w-full mask-container pb-2 md:pb-4">
-                <h1 class="hero-title font-serif text-6xl sm:text-7xl md:text-[140px] leading-[0.85] text-ink text-left opacity-0 will-change-transform">
+                <h1 class="hero-title font-serif text-[15vw] sm:text-7xl md:text-[140px] leading-[0.85] tracking-tight text-ink text-left opacity-0 will-change-transform">
                     selected<br>works.
                 </h1>
             </div>
@@ -91,10 +91,12 @@
         </section>
 
         <section id="sistem-absensi" class="project-showcase relative flex flex-col md:flex-row w-full bg-bg transition-colors duration-500">
-            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-10 bg-bg transition-colors duration-500">
-                <div class="mask-container mb-4">
+            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-20 bg-bg transition-colors duration-500">
+                
+                <div class="mask-container sticky top-0 z-30 bg-bg/90 backdrop-blur-md md:bg-transparent md:backdrop-blur-none py-4 md:py-0 -mx-6 px-6 md:mx-0 md:px-0 mb-4 transition-colors duration-500">
                     <h2 class="proj-title font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.1] text-ink opacity-0 will-change-transform">Face Recognition &<br>Intoxication Detection System</h2>
                 </div>
+                
                 <ul class="proj-tags flex flex-wrap gap-2 mb-6 md:mb-8">
                     <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">DeepFace</li>
                     <li class="border border-ink/30 rounded-full px-3 py-1 md:px-4 text-[11px] md:text-sm font-sans font-bold text-ink/70 opacity-0">MobileNetV2</li>
@@ -116,7 +118,7 @@
                 </div>
             </div>
             
-            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine">
+            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine z-10 relative">
                 <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
                     <img src="assets/sistem-absensi/alat2.jpg" alt="Hardware Setup" class="w-full h-full object-contain aspect-[4/3] rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
                 </div>
@@ -140,8 +142,8 @@
         </section>
 
         <section id="kalkulator-warisan" class="project-showcase relative flex flex-col md:flex-row w-full bg-bg transition-colors duration-500">
-            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-10 bg-bg transition-colors duration-500">
-                <div class="mask-container mb-4">
+            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-20 bg-bg transition-colors duration-500">
+                <div class="mask-container sticky top-0 z-30 bg-bg/90 backdrop-blur-md md:bg-transparent md:backdrop-blur-none py-4 md:py-0 -mx-6 px-6 md:mx-0 md:px-0 mb-4 transition-colors duration-500">
                     <h2 class="proj-title font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-ink opacity-0 will-change-transform">Islamic Inheritance<br>(Faraid) Calculator</h2>
                 </div>
                 <ul class="proj-tags flex flex-wrap gap-2 mb-6 md:mb-8">
@@ -165,7 +167,7 @@
                 </div>
             </div>
 
-            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-16 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine">
+            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-16 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine z-10 relative">
                 <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 cursor-none flex flex-col md:flex-row gap-6 md:gap-8 p-6 md:p-12 justify-center items-center group">
                     <img src="assets/kalkulator-warisan/Dashboard.png" alt="Dashboard App" class="w-2/3 md:w-1/2 object-contain drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none rounded-lg md:rounded-xl hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)]">
                     <img src="assets/kalkulator-warisan/Menu ahli waris.png" alt="Menu Ahli Waris" class="w-2/3 md:w-1/2 object-contain drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none rounded-lg md:rounded-xl hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)]">
@@ -179,8 +181,8 @@
         </section>
 
         <section id="smart-waste" class="project-showcase relative flex flex-col md:flex-row w-full bg-bg transition-colors duration-500">
-            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-10 bg-bg transition-colors duration-500">
-                <div class="mask-container mb-4">
+            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-20 bg-bg transition-colors duration-500">
+                <div class="mask-container sticky top-0 z-30 bg-bg/90 backdrop-blur-md md:bg-transparent md:backdrop-blur-none py-4 md:py-0 -mx-6 px-6 md:mx-0 md:px-0 mb-4 transition-colors duration-500">
                     <h2 class="proj-title font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-ink opacity-0 will-change-transform">YOLOv8 & ESP32<br>Waste Sorting System</h2>
                 </div>
                 <ul class="proj-tags flex flex-wrap gap-2 mb-6 md:mb-8">
@@ -203,7 +205,7 @@
                     </div>
                 </div>
             </div>
-            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine">
+            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine z-10 relative">
                 <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
                     <img src="assets/pemilah-sampah/alat.jpg" alt="Hardware Setup" class="w-full h-full object-contain aspect-[4/3] rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
                 </div>
@@ -215,8 +217,8 @@
         </section>
 
         <section id="self-photobooth" class="project-showcase relative flex flex-col md:flex-row w-full bg-bg transition-colors duration-500">
-            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-10 bg-bg transition-colors duration-500">
-                <div class="mask-container mb-4">
+            <div class="w-full md:w-5/12 md:sticky top-0 md:h-screen flex flex-col justify-center px-6 md:px-12 py-16 md:py-0 z-20 bg-bg transition-colors duration-500">
+                <div class="mask-container sticky top-0 z-30 bg-bg/90 backdrop-blur-md md:bg-transparent md:backdrop-blur-none py-4 md:py-0 -mx-6 px-6 md:mx-0 md:px-0 mb-4 transition-colors duration-500">
                     <h2 class="proj-title font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-ink opacity-0 will-change-transform">Interactive<br>Self-Photobooth</h2>
                 </div>
                 <ul class="proj-tags flex flex-wrap gap-2 mb-6 md:mb-8">
@@ -239,7 +241,7 @@
                     </div>
                 </div>
             </div>
-            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine">
+            <div class="w-full md:w-7/12 flex flex-col gap-6 md:gap-12 px-4 md:px-12 pb-16 pt-0 md:py-32 md:border-l-[2px] border-grayLine z-10 relative">
                 <div class="proj-img-wrap opacity-0 w-full rounded-2xl md:rounded-3xl bg-grayLine/30 p-4 md:p-8 cursor-none flex justify-center items-center group">
                     <img src="assets/self-photobooth/signin.jpg" alt="Sign In Interface" class="w-full h-full object-contain aspect-video rounded-lg md:rounded-xl drop-shadow-xl md:drop-shadow-2xl dark:drop-shadow-none hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
                 </div>
@@ -255,11 +257,12 @@
             </div>
         </section>
 
-        <footer id="contact" class="bg-bg w-full relative z-20 px-6 md:px-12 border-t-[3px] md:border-t-[5px] border-ink transition-colors duration-500 mt-16 md:mt-24">
+        <footer id="contact" class="bg-bg w-full relative z-20 px-6 md:px-12 border-t-[3px] md:border-t-[5px] border-ink transition-colors duration-500 mt-16 md:mt-24 pb-20 md:pb-0">
             <div class="w-full py-20 md:py-32 flex flex-col items-start"> 
                 <div class="mask-container mb-12 md:mb-24 pb-4">
                     <h2 class="contact-title font-serif text-5xl sm:text-6xl md:text-[130px] leading-none text-left text-ink opacity-0 will-change-transform">contact</h2> 
                 </div>
+                
                 <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-32">
                     <div class="flex flex-col items-start text-left"> 
                         <div class="mask-container mb-2">
@@ -275,6 +278,7 @@
                             </a>
                         </div>
                     </div>
+                    
                     <div class="flex flex-col items-start text-left"> 
                         <div class="mask-container mb-2">
                             <span class="anim-contact-top inline-block font-sans font-bold text-sm md:text-base text-ink/60 opacity-0 will-change-transform">social</span>
@@ -312,7 +316,44 @@
                 </div>
             </div>
 
-            <div class="w-full py-12 md:py-12 flex justify-center items-center gap-4 md:gap-12 flex-wrap border-t-[3px] md:border-t-[5px] border-b-[3px] md:border-b-[5px] border-ink transition-colors duration-500 mt-12 md:mt-20">
+            <div class="w-full border-t-[3px] border-b-[3px] md:border-t-[5px] md:border-b-[5px] border-ink py-20 md:py-32 flex justify-center items-center cursor-default transition-colors duration-500">
+                <div id="footer-bye" class="flex justify-center flex-wrap gap-x-3 md:gap-x-[2vw] cursor-none group">
+                    <div class="overflow-hidden inline-block">
+                        <div class="ascend-word opacity-0 translate-y-[120%]">
+                            <div class="word-roller relative">
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink pt-2 pb-4 md:pt-4 md:pb-8">nice</span>
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink absolute top-full left-0 w-full text-center pt-2 pb-4 md:pt-4 md:pb-8">nice</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden inline-block">
+                        <div class="ascend-word opacity-0 translate-y-[120%]">
+                            <div class="word-roller relative">
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink pt-2 pb-4 md:pt-4 md:pb-8">to</span>
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink absolute top-full left-0 w-full text-center pt-2 pb-4 md:pt-4 md:pb-8">to</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden inline-block">
+                        <div class="ascend-word opacity-0 translate-y-[120%]">
+                            <div class="word-roller relative">
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink pt-2 pb-4 md:pt-4 md:pb-8">meet</span>
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink absolute top-full left-0 w-full text-center pt-2 pb-4 md:pt-4 md:pb-8">meet</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden inline-block">
+                        <div class="ascend-word opacity-0 translate-y-[120%]">
+                            <div class="word-roller relative">
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink pt-2 pb-4 md:pt-4 md:pb-8">you</span>
+                                <span class="block font-serif text-[14vw] lg:text-[160px] leading-none text-ink absolute top-full left-0 w-full text-center pt-2 pb-4 md:pt-4 md:pb-8">you</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden md:flex w-full py-12 justify-center items-center gap-12 flex-wrap border-b-[5px] border-ink transition-colors duration-500">
                 <div class="mask-container">
                     <a href="index.html#home" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
                         <div class="roll-text relative">
@@ -348,82 +389,5 @@
     </main>
 
     <script src="main.js"></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            gsap.registerPlugin(ScrollTrigger);
-
-            const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
-
-            tl.fromTo(".hero-title", 
-                { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 },
-                { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.8, ease: "expo.out" }
-            )
-            .fromTo("#hero-line", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.2, ease: "expo.out" }, "-=1.0")
-            .set("#navbar", { opacity: 1 }, "-=1.0") 
-            .fromTo(".nav-item-home", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1, ease: "expo.out" }, "-=1.0")
-            .fromTo(".nav-item-group", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1, stagger: 0, ease: "expo.out" }, "-=0.8")
-            .fromTo(".hero-desc", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1.2, stagger: 0.2, ease: "expo.out" }, "-=1.2")
-            .add(() => {
-                const themeToggle = document.getElementById('theme-toggle');
-                if(themeToggle) { themeToggle.classList.remove('theme-hidden'); themeToggle.classList.add('theme-visible'); }
-            }, "-=0.5");
-
-            document.querySelectorAll('.project-showcase').forEach((section) => {
-                const title = section.querySelector('.proj-title');
-                if(title) {
-                    gsap.fromTo(title, 
-                        { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 },
-                        { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.5, ease: "power4.out", scrollTrigger: { trigger: section, start: "top 75%", toggleActions: "play none none reverse" } }
-                    );
-                }
-
-                const tags = section.querySelectorAll('.proj-tags li');
-                if(tags.length) {
-                    gsap.fromTo(tags,
-                        { y: 20, opacity: 0, scale: 0.8 },
-                        { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.1, ease: "back.out(1.5)", scrollTrigger: { trigger: section, start: "top 70%", toggleActions: "play none none reverse" } }
-                    );
-                }
-
-                const desc = section.querySelector('.proj-desc p');
-                if(desc) {
-                    gsap.fromTo(desc,
-                        { y: 40, opacity: 0, filter: "blur(8px)" },
-                        { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.5, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 65%", toggleActions: "play none none reverse" } }
-                    );
-                }
-                
-                const link = section.querySelector('.proj-link');
-                if(link) {
-                    gsap.fromTo(link,
-                        { y: "120%", skewY: 8, opacity: 0 },
-                        { y: "0%", skewY: 0, opacity: 1, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: section, start: "top 60%", toggleActions: "play none none reverse" } }
-                    );
-                }
-
-                const line = section.querySelector('.section-line');
-                if(line) {
-                    gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: "expo.out", scrollTrigger: { trigger: section, start: "top 80%", toggleActions: "play none none reverse" } });
-                }
-
-                const images = section.querySelectorAll('.proj-img-wrap');
-                images.forEach((wrap) => {
-                    gsap.to(wrap, {
-                        opacity: 1,
-                        duration: 1.5,
-                        ease: "power2.out",
-                        scrollTrigger: { trigger: wrap, start: "top 80%", toggleActions: "play none none reverse" }
-                    });
-                });
-            });
-
-            // Animasi Footer
-            const contactTopTl = gsap.timeline({ scrollTrigger: { trigger: "#contact", start: "top 85%", toggleActions: "play none none reset" } });
-            contactTopTl.fromTo(".contact-title", { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 }, { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.5, ease: "power4.out" })
-            .fromTo(".anim-contact-top", { y: "120%", skewY: 8, letterSpacing: "0.1em", opacity: 0 }, { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.2, stagger: { amount: 0.6, from: "start", ease: "power2.out" }, ease: "power4.out" }, "-=1.1" );
-            gsap.fromTo(".anim-contact-bottom", { y: "120%", skewY: 8, letterSpacing: "0.1em", opacity: 0 }, { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.2, stagger: 0.1, ease: "power4.out", scrollTrigger: { trigger: ".anim-contact-bottom", start: "top 95%", toggleActions: "play none none reset" } });
-        });
-    </script>
 </body>
 </html>
