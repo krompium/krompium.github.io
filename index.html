@@ -19,7 +19,6 @@
     <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
 
     <script>
-        // Logika Tema (Wajib diproses sebelum body dimuat agar tidak kedip putih saat dark mode)
         if (history.scrollRestoration) { history.scrollRestoration = 'manual'; }
         window.scrollTo(0, 0);
 
@@ -50,51 +49,42 @@
     <div id="custom-cursor"></div>
     <img src="" alt="Project Preview" id="project-preview" class="project-preview-img shadow-2xl">
 
-    <button id="theme-toggle" class="theme-hidden fixed bottom-6 right-6 md:bottom-8 md:left-12 md:right-auto w-12 h-12 md:w-14 md:h-14 rounded-full border-[2px] border-ink bg-bg text-ink flex items-center justify-center z-[100] cursor-none transition-all duration-500 group">
+    <button id="theme-toggle" class="theme-hidden fixed top-6 right-6 md:top-auto md:bottom-8 md:left-12 md:right-auto w-12 h-12 md:w-14 md:h-14 rounded-full border-[2px] border-ink bg-bg text-ink flex items-center justify-center z-[100] cursor-none transition-all duration-500 group">
         <div class="group-hover:rotate-[360deg] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] w-full h-full flex items-center justify-center">
             <span id="theme-icon" class="inline-block text-xl md:text-2xl font-sans font-bold"></span>
         </div>
     </button>
 
-    <nav id="navbar" class="fixed top-0 left-0 w-full flex justify-between items-center px-4 py-6 md:px-12 md:py-8 z-50 bg-transparent nav-visible opacity-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] mix-blend-difference">
+    <nav id="navbar" class="fixed bottom-6 md:bottom-auto md:top-0 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-0 w-[90%] md:w-full flex justify-around md:justify-between items-center px-4 py-6 md:px-12 md:py-8 z-[100] bg-transparent nav-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] border md:border-none border-grayLine/50 rounded-full md:rounded-none">
         <a href="#home" class="roll-link nav-item-home relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
-            <div class="roll-text relative">
-                <span class="block">home</span><span class="block absolute top-full left-0">home</span>
-            </div>
+            <div class="roll-text relative"><span class="block">home</span><span class="block absolute top-full left-0">home</span></div>
             <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
         <a href="#about" class="roll-link nav-item-group relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
-            <div class="roll-text relative">
-                <span class="block">about</span><span class="block absolute top-full left-0">about</span>
-            </div>
+            <div class="roll-text relative"><span class="block">about</span><span class="block absolute top-full left-0">about</span></div>
             <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
         <a href="projects.html" class="roll-link nav-item-group relative group overflow-hidden h-[25px] md:h-[40px] pb-1 md:pb-3 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
-            <div class="roll-text relative">
-                <span class="block">projects</span><span class="block absolute top-full left-0">projects</span>
-            </div>
+            <div class="roll-text relative"><span class="block">projects</span><span class="block absolute top-full left-0">projects</span></div>
             <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
         <a href="#contact" class="roll-link nav-item-group relative group overflow-hidden h-[25px] md:h-[35px] pb-1 md:pb-2 inline-block font-sans text-sm md:text-3xl font-bold cursor-none blend-text">
-            <div class="roll-text relative">
-                <span class="block">contact</span><span class="block absolute top-full left-0">contact</span>
-            </div>
+            <div class="roll-text relative"><span class="block">contact</span><span class="block absolute top-full left-0">contact</span></div>
             <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] blend-bg scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
         </a>
     </nav>
 
     <main>
-
         <section id="home" class="relative h-screen w-full flex flex-col justify-center px-6 md:px-12 overflow-hidden">
-            <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
-                <div class="mask-container pb-4">
-                    <h1 id="hello-text" class="font-serif text-[18vw] md:text-[276px] leading-none text-center tracking-tighter text-ink"></h1>
+            <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none px-4">
+                <div class="mask-container pb-4 w-full flex justify-center">
+                    <h1 id="hello-text" class="font-serif text-[18vw] sm:text-[14vw] md:text-[276px] leading-[0.85] tracking-tight text-center text-ink flex flex-wrap justify-center"></h1>
                 </div>
             </div>
             <div id="bio-wrapper" class="relative z-0 w-full mb-8 mt-12 md:mt-0 will-change-transform">
-                <div class="mask-container"><h1 class="bio-line font-serif text-4xl sm:text-6xl md:text-[140px] leading-[1.1] md:leading-[0.9] text-ink text-left translate-y-full pb-2 md:pb-4">I’m Ikrom Bahari</h1></div>
-                <div class="mask-container"><h1 class="bio-line font-serif text-4xl sm:text-6xl md:text-[140px] leading-[1.1] md:leading-[0.9] text-ink text-left translate-y-full pb-2 md:pb-4">Network Engineer</h1></div>
-                <div class="mask-container"><h1 class="bio-line font-serif text-4xl sm:text-6xl md:text-[140px] leading-[1.1] md:leading-[0.9] text-ink text-left translate-y-full pb-2 md:pb-4">& Web Developer.</h1></div>
+                <div class="mask-container"><h1 class="bio-line font-serif text-[13vw] md:text-[140px] leading-[0.85] md:leading-[0.9] tracking-tight text-ink text-left translate-y-full pb-1 md:pb-4">I’m Ikrom Bahari</h1></div>
+                <div class="mask-container"><h1 class="bio-line font-serif text-[13vw] md:text-[140px] leading-[0.85] md:leading-[0.9] tracking-tight text-ink text-left translate-y-full pb-1 md:pb-4">Network Engineer</h1></div>
+                <div class="mask-container"><h1 class="bio-line font-serif text-[13vw] md:text-[140px] leading-[0.85] md:leading-[0.9] tracking-tight text-ink text-left translate-y-full pb-1 md:pb-4">& Web Developer.</h1></div>
             </div>
             <div id="hero-line-container" class="w-full relative z-20 opacity-0 translate-y-10 will-change-transform">
                 <div class="w-full h-[3px] md:h-[5px] bg-ink"></div>
@@ -193,7 +183,7 @@
 
         <section class="py-16 md:py-20 px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 border-b border-grayLine bg-bg relative z-20 transition-colors duration-500">
             <div class="md:col-span-4">
-                <div class="sticky top-24 md:top-32">
+                <div class="sticky top-6 md:top-32 z-20 bg-bg/90 backdrop-blur-md md:bg-transparent md:backdrop-blur-none py-4 md:py-0 -mx-6 px-6 md:mx-0 md:px-0 transition-colors duration-500">
                     <div class="mask-container pb-4">
                         <h2 class="anim-section-title font-serif text-5xl md:text-[130px] leading-[0.85] text-ink translate-y-full opacity-0">experi<br>ence</h2>
                     </div>
@@ -228,7 +218,7 @@
                 </div>
                 
                 <div class="mt-8 md:mt-12 flex justify-start opacity-0 exp-btn">
-                    <a href="assets/cv-ikrom_bahari.pdf" download target="_blank" class="btn-group relative inline-flex items-center justify-center border-2 border-ink border-solid rounded-full px-8 py-2 md:px-10 md:py-3 font-sans text-lg md:text-[23px] font-bold cursor-none overflow-hidden transition-colors duration-500">
+                    <a href="assets/CV_Ikrom_Bahari.pdf" download target="_blank" class="btn-group relative inline-flex items-center justify-center border-2 border-ink border-solid rounded-full px-8 py-2 md:px-10 md:py-3 font-sans text-lg md:text-[23px] font-bold cursor-none overflow-hidden transition-colors duration-500">
                         <div class="btn-fill"></div>
                         <div class="w-full h-[25px] md:h-[30px] overflow-hidden relative z-10 btn-text flex items-center justify-center">
                             <div class="btn-roll-text relative w-full">
@@ -319,11 +309,10 @@
                 </a>
 
                 <div class="-mx-2 sm:-mx-4 md:-mx-6 border-b-[3px] md:border-b-[5px] border-ink z-10 relative mt-12 md:mt-16 transition-colors duration-500"></div>
-
             </div>
         </section>
 
-        <footer id="contact" class="bg-bg w-full relative z-20 px-6 md:px-12 transition-colors duration-500">
+        <footer id="contact" class="bg-bg w-full relative z-20 px-6 md:px-12 border-t-[3px] md:border-t-[5px] border-ink transition-colors duration-500 mt-16 md:mt-24 pb-20 md:pb-0">
             <div class="w-full py-20 md:py-32 flex flex-col items-start"> 
                 <div class="mask-container mb-12 md:mb-24 pb-4">
                     <h2 class="contact-title font-serif text-5xl sm:text-6xl md:text-[130px] leading-none text-left text-ink opacity-0 will-change-transform">contact</h2> 
@@ -419,7 +408,7 @@
                 </div>
             </div>
 
-            <div class="w-full py-8 md:py-12 flex justify-center items-center gap-4 md:gap-12 flex-wrap border-b-[3px] md:border-b-[5px] border-ink transition-colors duration-500">
+            <div class="hidden md:flex w-full py-12 justify-center items-center gap-12 flex-wrap border-b-[5px] border-ink transition-colors duration-500">
                 <div class="mask-container">
                     <a href="#home" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
                         <div class="roll-text relative">
@@ -447,15 +436,6 @@
                         <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
                     </a>
                 </div>
-                <div class="mask-container">
-                    <a href="#contact" class="anim-contact-bottom roll-link relative group overflow-hidden inline-block font-sans text-base sm:text-xl md:text-3xl font-bold cursor-none opacity-0 will-change-transform">
-                        <div class="roll-text relative">
-                            <span class="block pb-1 md:pb-2 text-ink">contact</span>
-                            <span class="block absolute top-full left-0 w-full text-center pb-1 md:pb-2 text-ink">contact</span>
-                        </div>
-                        <span class="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-ink scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
-                    </a>
-                </div>
             </div>
 
             <div class="w-full py-6 md:py-8 flex flex-row justify-between items-center gap-4">
@@ -473,217 +453,5 @@
     </main>
 
     <script src="main.js"></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            gsap.registerPlugin(ScrollTrigger);
-            const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
-
-            // Animasi Hello World (Huruf per huruf)
-            const helloText = document.getElementById('hello-text');
-            const textStr = "hello world";
-            helloText.innerHTML = ''; 
-            textStr.split('').forEach(char => {
-                const span = document.createElement('span');
-                span.className = 'char inline-block will-change-transform'; 
-                span.innerHTML = char === ' ' ? '&nbsp;' : char; 
-                helloText.appendChild(span);
-            });
-
-            // Master Timeline Hero
-            tl.fromTo(".char", { y: "120%" }, { y: "0%", duration: 1.2, stagger: 0.05, ease: "power4.out" })
-            .to(".char", { y: "-120%", duration: 0.8, stagger: 0.03, ease: "power3.in", delay: 0.6 })
-            .to(".bio-line", { y: "0%", duration: 1.5, stagger: 0.2, ease: "power4.out" }, "-=0.4") 
-            .to("#hero-line-container", { y: 0, opacity: 1, duration: 1.2, ease: "expo.out" }, "-=1.0")
-            .set("#navbar", { opacity: 1 }, "<") 
-            .fromTo(".nav-item-home", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1, ease: "expo.out" }, "-=1.0")
-            .fromTo(".nav-item-group", { y: "100%", opacity: 0 }, { y: "0%", opacity: 1, duration: 1, stagger: 0, ease: "expo.out" }, "-=0.8")
-            .add(() => {
-                const themeToggle = document.getElementById('theme-toggle');
-                if(themeToggle) { themeToggle.classList.remove('theme-hidden'); themeToggle.classList.add('theme-visible'); }
-            }, "-=0.5");
-
-            // Efek parallax saat scroll khusus Hero Section
-            gsap.to("#bio-wrapper", { y: "85vh", ease: "none", scrollTrigger: { trigger: "#home", start: "top top", end: "100% top", scrub: true }});
-
-            // Animasi Section Title umum
-            gsap.utils.toArray('.anim-section-title').forEach(title => {
-                gsap.fromTo(title, { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 }, { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.5, ease: "power4.out", scrollTrigger: { trigger: title.parentElement, start: "top 85%", toggleActions: "play none none reset" } });
-            });
-
-            // Animasi Khusus About
-            gsap.fromTo(".anim-text-up.font-sans", { y: 40, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.5, ease: "power3.out", scrollTrigger: { trigger: "#about p", start: "top 85%", toggleActions: "play none none reset" } });
-            gsap.fromTo("#photo-frame", { opacity: 0, scale: 0.8, rotation: -5 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.5, ease: "back.out(1.2)", scrollTrigger: { trigger: "#photo-frame", start: "top 85%", toggleActions: "play none none reset" } });
-            gsap.fromTo(".draw-line:first-of-type", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".draw-line:first-of-type", start: "top 85%", toggleActions: "play none none reset" } });
-            
-            // Animasi Khusus What I Do (Service items)
-            document.querySelectorAll('.service-item').forEach((item) => {
-                const line = item.querySelector('.draw-line');
-                const contents = item.querySelectorAll('.anim-item-typo');
-                const tlService = gsap.timeline({ scrollTrigger: { trigger: item, start: "top 85%", toggleActions: "play none none reset" } });
-                if(line) { tlService.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "expo.inOut" }); }
-                tlService.fromTo(contents, { y: 60, skewX: -15, opacity: 0 }, { y: 0, skewX: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: "expo.out" }, "-=0.7");
-            });
-
-            // Fungsi Stagger umum untuk Experience & Project Card
-            const animateDynamicStagger = (selector, trigger) => {
-                gsap.fromTo(selector, { y: 80, opacity: 0, skewY: 5 }, { y: 0, opacity: 1, skewY: 0, duration: 1.5, stagger: { amount: 0.5, ease: "power2.out" }, ease: "expo.out", scrollTrigger: { trigger: trigger, start: "top 85%", toggleActions: "play none none reset" } });
-            };
-            animateDynamicStagger(".exp-item", ".exp-item");         
-            animateDynamicStagger(".project-card", ".project-card"); 
-
-            // Animasi Tombol Connect & Download CV
-            gsap.fromTo("#connect-btn", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, ease: "back.out(1.5)", scrollTrigger: { trigger: "#connect-btn", start: "top 90%", toggleActions: "play none none reset" } });
-            gsap.fromTo(".exp-btn", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, ease: "back.out(1.5)", scrollTrigger: { trigger: ".exp-btn", start: "top 90%", toggleActions: "play none none reset" } });
-            
-            // Animasi Footer Khusus
-            const contactTopTl = gsap.timeline({ 
-                scrollTrigger: { 
-                    trigger: "#contact", 
-                    start: "top 90%",
-                    toggleActions: "play none none reset" 
-                } 
-            });
-            
-            contactTopTl.fromTo(".contact-title", 
-                { y: "120%", skewY: 8, letterSpacing: "0.15em", opacity: 0 }, 
-                { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.5, ease: "power4.out" }
-            )
-            .fromTo(".anim-contact-top", 
-                { y: "120%", skewY: 8, letterSpacing: "0.1em", opacity: 0 }, 
-                { y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.2, stagger: { amount: 0.6, from: "start", ease: "power2.out" }, ease: "power4.out" }, 
-                "-=1.1" 
-            );
-
-            // Animasi navbar bawah, copyright, dan jam digital
-            gsap.fromTo(".anim-contact-bottom", 
-                { y: "120%", skewY: 8, letterSpacing: "0.1em", opacity: 0 }, 
-                { 
-                    y: "0%", skewY: 0, letterSpacing: "normal", opacity: 1, duration: 1.2, stagger: 0.1, ease: "power4.out", 
-                    scrollTrigger: { 
-                        trigger: "#footer-bye", 
-                        start: "top 85%",
-                        toggleActions: "play none none reset" 
-                    } 
-                }
-            );
-
-            // Logika "Nice To Meet You" Rolling
-            let dynamicRollTimer;
-            let isHoveringFooter = false;
-
-            function rollRandomWord() {
-                if (isHoveringFooter) return; 
-                const rollers = document.querySelectorAll('.word-roller');
-                if (rollers.length === 0) return;
-                const randomIndex = Math.floor(Math.random() * rollers.length);
-                const target = rollers[randomIndex];
-
-                gsap.fromTo(target, { y: "0%" }, { 
-                    y: "-100%", duration: 0.8, ease: "back.inOut(1.2)", 
-                    onComplete: () => {
-                        gsap.set(target, { y: "0%" }); 
-                        if (!isHoveringFooter) dynamicRollTimer = setTimeout(rollRandomWord, Math.random() * 1500 + 1000);
-                    }
-                });
-            }
-
-            gsap.fromTo(".ascend-word", { y: "120%", opacity: 0 }, { 
-                y: "0%", opacity: 1, duration: 1.2, stagger: 0.15, ease: "expo.out", 
-                scrollTrigger: { 
-                    trigger: "#footer-bye", start: "top 90%", toggleActions: "play none none reset", 
-                    onEnter: () => {
-                        if(!window.rollingStarted) {
-                            window.rollingStarted = true;
-                            dynamicRollTimer = setTimeout(rollRandomWord, 1000);
-                        }
-                    },
-                    onLeaveBack: () => {
-                        window.rollingStarted = false;
-                        clearTimeout(dynamicRollTimer);
-                        gsap.killTweensOf('.word-roller');
-                        gsap.set('.word-roller', { y: "0%" });
-                    }
-                } 
-            });
-
-            const footerBye = document.getElementById('footer-bye');
-            if (footerBye) {
-                footerBye.addEventListener('mouseenter', () => {
-                    isHoveringFooter = true;
-                    clearTimeout(dynamicRollTimer); 
-                    gsap.killTweensOf('.word-roller'); 
-                    gsap.to('.word-roller', { y: "-100%", duration: 0.6, stagger: 0.05, ease: "expo.out" });
-                });
-
-                footerBye.addEventListener('mouseleave', () => {
-                    gsap.to('.word-roller', { 
-                        y: "0%", duration: 0.6, stagger: 0.05, ease: "expo.out",
-                        onComplete: () => {
-                            isHoveringFooter = false;
-                            clearTimeout(dynamicRollTimer);
-                            dynamicRollTimer = setTimeout(rollRandomWord, 500); 
-                        }
-                    });
-                });
-            }
-            
-            // Image Preview Melayang Khusus Halaman Index
-            const previewImg = document.getElementById('project-preview');
-            let isScrolling = false;
-            let scrollTimer;
-            
-            function showPreview(card, x, y) {
-                const imgUrl = card.getAttribute('data-image');
-                if (previewImg.src !== imgUrl) previewImg.src = imgUrl; 
-                if (!previewImg.classList.contains('project-preview-active')) {
-                    previewImg.classList.add('project-preview-active');
-                    gsap.set(previewImg, { x: x, y: y, scale: 0.5, opacity: 0 }); 
-                    gsap.to(previewImg, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)", overwrite: "auto" });
-                    document.body.classList.add('hovering');
-                }
-            }
-
-            function hidePreview() {
-                if (previewImg.classList.contains('project-preview-active')) {
-                    previewImg.classList.remove('project-preview-active');
-                    gsap.to(previewImg, { opacity: 0, scale: 0.5, duration: 0.3, ease: "power2.in", overwrite: "auto" });
-                    document.body.classList.remove('hovering');
-                }
-            }
-
-            document.querySelectorAll('.project-card').forEach(card => {
-                card.addEventListener('mouseenter', (e) => {
-                    if(isScrolling) return; 
-                    showPreview(card, e.clientX, e.clientY);
-                });
-                card.addEventListener('mousemove', (e) => {
-                    if (!isScrolling && !previewImg.classList.contains('project-preview-active')) {
-                        showPreview(card, e.clientX, e.clientY);
-                    }
-                });
-                card.addEventListener('mouseleave', () => { hidePreview(); });
-            });
-            
-            lenis.on('scroll', () => {
-                hidePreview();
-                isScrolling = true;
-                clearTimeout(scrollTimer);
-                scrollTimer = setTimeout(() => {
-                    isScrolling = false;
-                    const el = document.elementFromPoint(mouseX, mouseY);
-                    const card = el ? el.closest('.project-card') : null;
-                    if (card) { showPreview(card, mouseX, mouseY); }
-                }, 100); 
-            });
-
-            document.addEventListener('mousemove', (e) => {
-                if(previewImg.classList.contains('project-preview-active') && !isScrolling){
-                    gsap.to(previewImg, { x: e.clientX, y: e.clientY, duration: 0.4, ease: "power3.out", overwrite: "auto" });
-                }
-            });
-        });
-    </script>
 </body>
 </html>
